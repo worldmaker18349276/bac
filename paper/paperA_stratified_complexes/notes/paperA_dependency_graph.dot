@@ -1,0 +1,101 @@
+digraph G {
+  rankdir=LR; ranksep=0.5; nodesep=0.15;
+  node [fontname="Helvetica", fontsize=10, style=filled, fillcolor=white];
+  edge [color="#555555", arrowsize=0.6];
+  subgraph cluster_21 { label="2.1 Definition and conventions"; style=rounded; color="#999999";
+    Dstrat [label="Def 2.1 Combinatorial\nstratification", shape=box];
+    Ppo [label="Prop 2.2 Frontier order\nis a partial order", shape=ellipse];
+    Rinf [label="Rem 2.3 Infinite chains", shape=note];
+    Plc [label="Cor 2.4 Strata are\nlocally closed", shape=ellipse, style="filled,dotted"]; }
+  subgraph cluster_22 { label="2.2 Stratifications as labellings"; style=rounded; color="#999999";
+    Dlabf [label="Def 2.5 Labelled complex\n(+ label functions)", shape=box];
+    Lmono [label="Lem 2.6 Strata monotone\nalong faces", shape=ellipse, style="filled,dashed"];
+    Dopen [label="Def 2.7 Open labelling", shape=box];
+    Psal [label="Prop 2.8 Stratifications\nas labellings", shape=ellipse];
+    Pcsr [label="Prop 2.9 Coarsest stratified\nrefinement", shape=ellipse]; }
+  subgraph cluster_23 { label="2.3 Paths and path homotopy"; style=rounded; color="#999999";
+    Dpath [label="Def 2.10 Path", shape=box];
+    Pconn [label="Lem 2.11 Connected ⇒\npath-connected", shape=ellipse, style="filled,dashed"];
+    Dhom [label="Def 2.12 Path homotopy", shape=box];
+    Pgrp [label="Prop 2.13 Path groupoid", shape=ellipse]; }
+  subgraph cluster_24 { label="2.4 Relation to the realization"; style=rounded; color="#999999";
+    Pclos [label="Prop 2.14 Closure and\nconnectedness", shape=ellipse];
+    Dsd [label="Def 2.15 Barycentric\nsubdivision", shape=box];
+    Ppaths [label="Prop 2.16 Combinatorial and\ntopological path classes", shape=ellipse];
+    Pret [label="Prop 2.17 Locally closed sets\nin the realization", shape=ellipse]; }
+  subgraph cluster_31 { label="3.1 Simplicial links"; style=rounded; color="#999999";
+    Dlk [label="Def 3.1 Simplicial link", shape=box];
+    Pcomp [label="Prop 3.2 Composition\nof links", shape=ellipse];
+    Plkdec [label="Prop 3.3 Link decomposition\nin sd", shape=ellipse]; }
+  subgraph cluster_32 { label="3.2 Labelled links"; style=rounded; color="#999999";
+    Dtan [label="Def 3.4 Tangential link", shape=box];
+    Ltan [label="Cor 3.5 Tangential link\nstays in stratum", shape=ellipse, style="filled,dotted"];
+    Dll [label="Def 3.6 Labelled link", shape=box];
+    Llab [label="Lem 3.7 Labels in the link", shape=ellipse, style="filled,dashed"];
+    Cllstrat [label="Cor 3.8 Labelled links\nare stratifications", shape=ellipse, style="filled,dotted"];
+    Pllher [label="Prop 3.9 Labelled links\nare hereditary", shape=ellipse];
+    Dbr [label="Def 3.10 Fibres and\nbranches", shape=box];
+    Exfr [label="Ex 3.11 Link partition violating\nthe frontier condition", shape=note];
+    Dlreg [label="Def 3.12 Link-regularity", shape=box]; }
+  subgraph cluster_33 { label="3.3 Local transport"; style=rounded; color="#999999";
+    Dres [label="Def 3.13 Restriction\nof fibres", shape=box];
+    Lres [label="Lem 3.14 Properties\nof restriction", shape=ellipse, style="filled,dashed"];
+    Dresw [label="Def 3.15 Restriction over\na set of branches", shape=box];
+    Dtr [label="Def 3.16 Transport classes,\nlocal and weak transport", shape=box];
+    Dlev [label="Def 3.17 The four levels\n(+ cancellation)", shape=box];
+    Rtest [label="Rem 3.18 A combinatorial test", shape=note];
+    Exseg [label="Ex 3.19 Segment in a disk", shape=note];
+    Extun [label="Ex 3.20 Ball / pinched tunnel", shape=note];
+    Rmono [label="Rem 3.21 Transport along\na stratum, monodromy", shape=note];
+    Tlinkreg [label="Thm 3.22 Local frontier ⇒\nlink-regularity", shape=doubleoctagon, penwidth=2];
+    Pred [label="Prop 3.23 Reduction to\nwhole strata", shape=ellipse];
+    Ther [label="Thm 3.24 Transport is\nhereditary", shape=doubleoctagon, penwidth=2];
+  }
+  subgraph cluster_34 { label="3.4 Conical structure"; style=rounded; color="#999999";
+    Cnf [label="Cor 3.25 Normal fibres", shape=ellipse, style="filled,dotted"];
+    Ljoin [label="Lem 3.26 Join of\nlabelled complexes", shape=ellipse, style="filled,dashed"];
+    Dcon [label="Def 3.27 Conical structure", shape=box];
+    Pconher [label="Prop 3.28 Conical structure\nis hereditary", shape=ellipse];
+    Exnocon [label="Ex 3.29 Homotopy transport,\nno conical structure", shape=note];
+    Rhcon [label="Rem 3.30 Homotopy conical\nstructures", shape=note]; }
+  subgraph cluster_35 { label="3.5 Geometric interpretation"; style=rounded; color="#999999";
+    Pstar [label="Lem 3.31 Open star\nof a simplex", shape=ellipse, style="filled,dashed"];
+    Dcs [label="Def 3.32 Conically\nstratified space", shape=box];
+    Lcone [label="Lem 3.33 Cone on a join", shape=ellipse, style="filled,dashed"];
+    Prealcon [label="Prop 3.34 Realization of a\nconical structure", shape=ellipse];
+    Pnlf [label="Prop 3.35 Normal links\nand fibres", shape=ellipse];
+    Lsmall [label="Lem 3.36 Small stars", shape=ellipse, style="filled,dashed"];
+    Tcont [label="Thm 3.37 Conical structures ⇒\nlocal homotopy transport", shape=doubleoctagon, penwidth=2];
+    Tcreal [label="Thm 3.38 Conically stratified\nrealization", shape=doubleoctagon, penwidth=2]; }
+  subgraph cluster_41 { label="4.1 The algorithm"; style=rounded; color="#999999";
+    Dbad [label="Def 4.1 Bad simplices, bad pairs,\nclosed bad set", shape=box];
+    Drm [label="Def 4.2 Refinement\nmethods", shape=box];
+    Ppsi [label="Prop 4.3 P^nat and P^c are\nrefinement methods", shape=ellipse];
+    Tcons [label="Thm 4.4 Construction", shape=doubleoctagon, penwidth=2];
+    Rhm [label="Rem 4.5 Homology-manifold\nstrata", shape=note];
+    Exseg2 [label="Ex 4.6 Segment, continued", shape=note];
+    Extun2 [label="Ex 4.7 Tunnel, continued", shape=note]; }
+  subgraph cluster_42 { label="4.2 Canonicity"; style=rounded; color="#999999";
+    Tcan [label="Thm 4.8 Output is canonical", shape=doubleoctagon, penwidth=2];
+    Pbp [label="Prop 4.9 Bad pairs must\nbe separated", shape=ellipse];
+    Rweak [label="Rem 4.10 The weak\nhomology level", shape=note];
+    Exmono [label="Ex 4.11 Acyclic fibre\nwith monodromy", shape=note];
+    Pfalls [label="Lem 4.12 Badness falls", shape=ellipse, style="filled,dashed"];
+    Lrises [label="Lem 4.13 Badness rises", shape=ellipse, style="filled,dashed"];
+    Exfin [label="Ex 4.14 Fin on an edge", shape=note];
+    Tcoarse [label="Thm 4.15 Coarsest connected\nrefinements", shape=doubleoctagon, penwidth=2]; }
+
+  Dstrat->Ppo; Ppo->Plc; Ppo->Rinf; Dstrat->Lmono; Ppo->Lmono; Lmono->Psal; Dopen->Psal; Dstrat->Dlabf; Dlabf->Lmono; Dlabf->Psal; Dlabf->Dopen; Dlabf->Dll; Dstrat->Pcsr;
+  Dpath->Pconn; Dpath->Dhom; Dhom->Pgrp; Pconn->Pclos; Pgrp->Ppaths; Dsd->Ppaths; Plc->Pret; Dsd->Pret;
+  Dlk->Pcomp; Dlk->Plkdec; Dsd->Plkdec;
+  Dlk->Dtan; Dtan->Ltan; Lmono->Ltan; Dlk->Dll; Ltan->Dll; Dll->Llab; Lmono->Llab; Llab->Cllstrat; Psal->Cllstrat; Pcomp->Pllher; Dll->Pllher; Dll->Dbr; Dbr->Exfr; Pcsr->Dlreg; Dbr->Dlreg; Exfr->Dlreg;
+  Dbr->Dres; Dres->Lres; Dres->Dresw; Lres->Dresw; Dresw->Dtr; Dtr->Dlev; Lres->Dlev; Dtr->Rtest; Dlev->Exseg; Dlev->Extun; Dtr->Rmono; Pconn->Rmono;
+  Lres->Tlinkreg; Dlev->Tlinkreg; Dlreg->Tlinkreg; Pconn->Tlinkreg; Tlinkreg->Ther; Pllher->Ther; Dtr->Ther; Lres->Ther; Pcomp->Ther; Dtr->Pred; Dlev->Pred; Lres->Pred; Tlinkreg->Pred; Dlev->Cnf; Ltan->Cnf;
+  Ltan->Dcon; Dll->Dcon; Ljoin->Dcon; Pllher->Pconher; Ltan->Pconher; Cllstrat->Pconher; Dcon->Pconher; Dcon->Exnocon; Dlev->Exnocon; Dlev->Rhcon; Dcon->Rhcon;
+  Dlk->Pstar; Ltan->Pstar; Pstar->Prealcon; Lcone->Prealcon; Dcon->Prealcon; Dcon->Pnlf; Pret->Pnlf; Pstar->Lsmall; Lsmall->Tcont; Pret->Tcont; Dcon->Tcont; Ljoin->Tcont; Exnocon->Tcont [style=dotted]; Pred->Tcont;
+  Prealcon->Tcreal; Pclos->Tcreal; Dcs->Tcreal; Cnf->Tcreal [style=dotted];
+  Dtr->Dbad; Lmono->Dbad; Pred->Dbad [style=dotted]; Pcsr->Drm; Drm->Ppsi; Plc->Ppsi; Pcsr->Ppsi; Dbad->Tcons; Drm->Tcons; Drm->Rhm; Tcons->Exseg2; Exseg->Exseg2; Tcons->Extun2; Extun->Extun2;
+  Tcons->Tcan; Dbad->Pbp; Dtr->Pbp; Dresw->Pbp; Pbp->Rweak; Pred->Rweak; Dbad->Exmono; Rweak->Exmono; Pbp->Exmono; Rmono->Exmono [style=dotted]; Dlev->Pfalls; Dbad->Pfalls; Lres->Pfalls; Dbad->Lrises; Dlev->Lrises; Pbp->Lrises; Lres->Lrises;
+  Tcons->Exfin; Tcons->Tcoarse; Ppsi->Tcoarse; Pfalls->Tcoarse; Lrises->Tcoarse; Pcsr->Tcoarse; Rhm->Tcoarse [style=dotted]; Exmono->Tcoarse [style=dotted]; Exfin->Tcoarse [style=dotted];
+  legend [shape=plaintext, label="Box = definition; ellipse = proposition (dashed = lemma, dotted = corollary);\ndouble octagon = main theorem; note = example/remark.\nArrow A → B: B uses A (dotted: used only in commentary)."];
+}
