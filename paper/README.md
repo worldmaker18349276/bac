@@ -1,6 +1,6 @@
 # Papers
 
-Papers and companion code for the BAC project. The Haskell implementation is in `../src` and `../editsrc`.
+Papers and companion code for the BAC project, copied from the [polytope](https://github.com/worldmaker18349276/polytope) repository, where the papers are maintained. The Haskell implementation is in `../src` and `../editsrc`.
 
 | folder | contents |
 |---|---|
