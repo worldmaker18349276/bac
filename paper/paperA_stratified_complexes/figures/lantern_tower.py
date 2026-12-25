@@ -2,6 +2,8 @@ import numpy as np, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+from mpl_toolkits.mplot3d import proj3d
+import os
 cols = ['#d62728', '#1f77b4', '#2ca02c', '#ff7f0e', '#9467bd']
 H0, H1, HU = 0.0, 2.0, 4.6          # heights: X, sheets of X~, cone point u
 dz = 0.35                            # spacing of the 5 sheets
@@ -16,15 +18,25 @@ for j in range(5):
     ax.plot(*np.c_[x0, mid[j]], color=cols[j], lw=3)
     ax.plot(*np.c_[mid[j], u], color=cols[j], lw=3)
     ax.scatter(*mid[j], color=cols[j], s=90, depthshade=False)
-    ax.text(*(mid[j]*[1.25, 1.25, 1]), rf'$\tilde x_{j+1}$', color=cols[j], fontsize=13)
 ax.scatter(*x0, color='k', s=120, depthshade=False); ax.text(0.1, 0, H0-0.4, r'$x_0$  (stratum $T_k$)', fontsize=13)
 ax.scatter(*u, color='k', s=120, depthshade=False); ax.text(0.1, 0, HU+0.2, r'$u$', fontsize=13)
 # one loop highlighted
 loop = np.c_[x0, mid[0], u, mid[2], x0]
 ax.plot(*loop, color='k', lw=1.2, ls='--')
-ax.text(-2.1, 0, H1-1.2, 'one of the 4 loops\n' r'$x_0\to\tilde x_1\to u\to\tilde x_3\to x_0$', fontsize=11)
 ax.set_xlim(-1.5, 1.5); ax.set_ylim(-1.5, 1.5); ax.set_zlim(-0.5, 5)
 ax.set_axis_off(); ax.view_init(12, -70); ax.set_box_aspect(None, zoom=1.3)
+# rib labels: placed in screen coordinates, beside each point and away from the axis
+fig.canvas.draw()
+def screen(p):
+    x, y, _ = proj3d.proj_transform(*p, ax.get_proj())
+    return np.array([x, y])
+c = screen(np.array([0, 0, H1+2*dz]))
+for j in range(5):
+    q = screen(mid[j]); side = 1 if q[0] >= c[0] - 1e-3 else -1
+    ax.annotate(rf'$\tilde x_{j+1}$', xy=q, xycoords='data', xytext=(side*12, 2), textcoords='offset points',
+                ha='left' if side > 0 else 'right', va='bottom', color=cols[j], fontsize=13)
+ax.annotate('one of the 4 loops (dashed)\n' r'$x_0\to\tilde x_1\to u\to\tilde x_3\to x_0$', xy=(0.5, 0.06),
+            xycoords='axes fraction', ha='center', fontsize=12)
 ax.set_title("Fibre at $vw$:  the lantern $L'$\n5 ribs between two poles,  $H_1=\\mathbf{Z}^4$", fontsize=14)
 
 # ---------------- panel 2: the tower L = fibre at v
@@ -85,4 +97,4 @@ if not PAPER: fig.text(0.5, 0.02, "Restriction $r_{vw,v}$ = inclusion of the lan
          "but the braiding of the strands over the loops of $X$ (invisible to the homology of $X$) changes the homology of the whole.",
          ha='center', fontsize=12)
 plt.subplots_adjust(left=0, right=1, top=0.88, bottom=0.2, wspace=0)
-plt.savefig('/mnt/project-files/paper_archive/paperA_stratified_complexes/figures/lantern_tower%s.png' % ('_paper' if PAPER else ''), dpi=150, bbox_inches='tight')
+plt.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lantern_tower%s.png' % ('_paper' if PAPER else '')), dpi=150, bbox_inches='tight')
