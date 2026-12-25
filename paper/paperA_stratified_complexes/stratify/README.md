@@ -7,6 +7,7 @@ python3 tests.py              # sanity checks of the homology code
 python3 examples.py fin       # Example "A fin on an edge of a triangle"      (< 1 s)
 python3 examples.py monodromy # Example "An acyclic fibre with monodromy"     (~ 20 s)
 python3 benchmark.py validate # the four homology-test variants agree on random complexes
+python3 benchmark.py broken   # the same on complexes broken on purpose (many failing maps)
 python3 benchmark.py bench    # timing table of §4 "Complexity of the homology test" (slow: the old variants take minutes at the largest sizes)
 ```
 
