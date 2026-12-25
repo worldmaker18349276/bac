@@ -1,6 +1,6 @@
 # Summary
 
-**[paper1.md](../original/paper1.md), the original (2023).** It starts informally, using parameterized surfaces ("facets"), embed functions, orientation signs, vertex figures, and examples like the crescent, Riemann surface and torus. It then defines an *abstract orientable incidence structure* as a graded bounded acyclic category with a semi-diamond property. On top of that it builds upper and lower categories (vertex and face figures), section categories, local-embedding functors, morphism chains and a nerve, generalized diamond, strong-unsplittability and strong-decomposability conditions, and finally semi-regular normal CW complexes and barycentric subdivision. The ideas are good; the rigor is informal.
+**[paper1.md](https://github.com/worldmaker18349276/polytope/blob/HEAD/paper1.md), the original (2023).** It starts informally, using parameterized surfaces ("facets"), embed functions, orientation signs, vertex figures, and examples like the crescent, Riemann surface and torus. It then defines an *abstract orientable incidence structure* as a graded bounded acyclic category with a semi-diamond property. On top of that it builds upper and lower categories (vertex and face figures), section categories, local-embedding functors, morphism chains and a nerve, generalized diamond, strong-unsplittability and strong-decomposability conditions, and finally semi-regular normal CW complexes and barycentric subdivision. The ideas are good; the rigor is informal.
 
 **[rewrite_simplicial.md](rewrite_simplicial.md) (last modified Nov 21).** It replaces the parameterized surfaces with an abstract simplicial complex plus a combinatorial stratification, using the poset (Alexandrov) topology. It proves:
 - the frontier order is a partial order;
@@ -23,7 +23,7 @@ Everything hinges on how to handle **monodromy**, meaning that carrying a local 
 
 | | Riemann surface / mapping cylinder of z ↦ z² |
 |---|---|
-| paper1.md | Says there are **two** incidence relations, which are not continuous ([paper1.md:64-67](../original/paper1.md#L64-L67)). |
+| paper1.md | Says there are **two** incidence relations, which are not continuous ([paper1.md:64-67](https://github.com/worldmaker18349276/polytope/blob/HEAD/paper1.md#L64-L67)). |
 | rewrite | Takes the quotient by monodromy, giving **one** morphism ([rewrite_conical.md:712-724](rewrite_conical.md#L712-L724)). |
 | rewrite2 | Assumes the interchange property, which **excludes** this space entirely ([rewrite_simplicial.md:751-839](rewrite_simplicial.md#L751-L839)). |
 
@@ -74,17 +74,17 @@ The interchange property also rules out ℝP² built as a circle plus a disk glu
 
 # Problems in the original paper1.md
 
-1. **Orientation is missing from the abstract definition.** "Orientable" is in the name and the diamond property uses sign(φ), but sign data is not part of the abstract definition at [:97](../original/paper1.md#L97).
+1. **Orientation is missing from the abstract definition.** "Orientable" is in the name and the diamond property uses sign(φ), but sign data is not part of the abstract definition at [:97](https://github.com/worldmaker18349276/polytope/blob/HEAD/paper1.md#L97).
 2. **Inconsistent terminology:**
-   - The definition says "semi-diamond" ([:97](../original/paper1.md#L97)) but the later section says "weak-diamond" ([:194](../original/paper1.md#L194)).
-   - "Strongly unsplittable" means *all* sections at [:136](../original/paper1.md#L136), which would wrongly make every diamond splittable, but sections of "rank > 2" at [:199](../original/paper1.md#L199).
-3. **A compact, connected *open* subset** ([:24](../original/paper1.md#L24)) is impossible in ℝⁿ unless empty, and your own example (0,π/4)² is not compact. You probably mean "relatively compact".
+   - The definition says "semi-diamond" ([:97](https://github.com/worldmaker18349276/polytope/blob/HEAD/paper1.md#L97)) but the later section says "weak-diamond" ([:194](https://github.com/worldmaker18349276/polytope/blob/HEAD/paper1.md#L194)).
+   - "Strongly unsplittable" means *all* sections at [:136](https://github.com/worldmaker18349276/polytope/blob/HEAD/paper1.md#L136), which would wrongly make every diamond splittable, but sections of "rank > 2" at [:199](https://github.com/worldmaker18349276/polytope/blob/HEAD/paper1.md#L199).
+3. **A compact, connected *open* subset** ([:24](https://github.com/worldmaker18349276/polytope/blob/HEAD/paper1.md#L24)) is impossible in ℝⁿ unless empty, and your own example (0,π/4)² is not compact. You probably mean "relatively compact".
 4. **The weak-diamond examples look mismatched.** Excluding initial morphisms is what admits a *ray* (one endpoint); a bi-infinite line already passes through the decomposability clause. The rank-2 example for the decomposability clause should be a *circle*, not a sphere.
-5. **Nerve section** ([:155-156](../original/paper1.md#L155-L156)):
+5. **Nerve section** ([:155-156](https://github.com/worldmaker18349276/polytope/blob/HEAD/paper1.md#L155-L156)):
    - "Only one 0-chain" holds only for chains of ∅→𝕌.
    - Applying the inverse of d₁ repeatedly with d′ᵢ = dᵢ is off by one, since d′₁ would delete F itself.
    - Depending on the direction of the chain, the construction gives the lower category instead of the upper one.
-6. **The acyclicity claim is false** ([:159](../original/paper1.md#L159)). "Non-recursive + finite ⇒ acyclic" fails for the two-object groupoid A ≅ B, which is non-recursive and finite but has non-identity morphisms both ways.
+6. **The acyclicity claim is false** ([:159](https://github.com/worldmaker18349276/polytope/blob/HEAD/paper1.md#L159)). "Non-recursive + finite ⇒ acyclic" fails for the two-object groupoid A ≅ B, which is non-recursive and finite but has non-identity morphisms both ways.
 7. **Terminology clash.** "Facet" conventionally means a codimension-1 face; you use it for every face.
 8. Typos: abtract, fregment, definiton, dimentional, "Their are", inifinite, decomposible, splitted.
 
