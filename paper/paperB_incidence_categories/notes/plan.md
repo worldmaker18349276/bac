@@ -32,7 +32,7 @@ The homotopy 1-category is enough. The ∞-category would also record the homoto
 | Section of paperB.md | Content | Status |
 |---|---|---|
 | 1 Introduction | abstract polytopes, incidence beyond posets, outline | drafted; final pass in B6 |
-| 2 Preliminaries | results of Paper A, stated without proofs | drafted before Paper A was finished; update in B0 |
+| 2 Preliminaries | results of Paper A, stated without proofs | updated to the finished Paper A (B0) |
 | 3 Exit-Path Category | exit paths and chains, localization, incidence functor $\Lambda^T$, straightening, skeleton, Möbius band | written; one gap (B2.1) |
 | 4 Incidence Category | $\mathcal I=\operatorname{Ex}/\ker\Phi$, monodromy groups $\Gamma_\sigma$, composition and links, bounded category, coslices, slices, intervals, regular cell complexes, examples | written; loose ends in B2 |
 | 5 Abstract Incidence Category | axioms, $\widehat{\mathcal I}(\mathcal S)$ satisfies them, acyclic realization, comparison with polytopes | written; realization proof is a sketch (B3) |
@@ -43,12 +43,14 @@ Main results so far: exit-homotopy classes compute the localization; monodromy i
 
 ## Remaining stages
 
-### B0. Bring the draft in line with the finished Paper A [new]
+### B0. Bring the draft in line with the finished Paper A [new] (done 2026-12-26)
 
-1. **Title and names.** Paper B cites A by an old title; it is now *Branch-, Homologically and Homotopically Stratified Simplicial Complexes*. Two results are cited in a form A no longer has: the "theorem" on combinatorial and topological path classes is now a proposition, and the "corollary on strictly increasing paths in the link" is now only a remark in the text after the link decomposition proposition.
-2. **Transport is now branch-wise.** Paper A defines local transport over every set of branches and calls the per-stratum version "weak". Section 2 of B still recalls the weak version. At the branch and homotopy levels the two agree (A, "Reduction to whole strata"), so Sections 3–5 are unaffected there. At the homology level they differ: "The universe is a cone point", item 2, claims homology transport for the cone but checks strata one at a time, so its proof needs an extra step.
-3. **Conical structures** were cut from Paper A (kept in `../../paperA_stratified_complexes/notes/conical_structure.md`), but Section 7 of B still cites A for them.
-4. **Wording.** "Stutter removal" is now "duplication removal"; spelling is "neighborhood". Remove the mentions of "the earlier draft", since the series framing is dropped.
+- Paper A's title and the names of the cited results are current.
+- Section 2 recalls all four levels (frontier, branch, homology, homotopy) in the forms of A's "Reduction to whole strata". Only the homology level is tested on chains of strata; the others are tested one stratum at a time.
+- "The universe is a cone point", item 2: the homology level is now proved, by contracting the fibre over any chain of strata containing $\mathbb U$ to $\{u\}$.
+- Section 7 no longer cites A for conical structures; it uses A's "Local homotopy links are fibres" instead.
+- "Composition is restriction": the proof named the wrong target stratum ($T$ instead of $R$).
+- Wording: duplication removal, neighborhood, no mention of "the earlier draft".
 
 ### B1. Decorated incidence category (Section 6; was stage 8)
 
@@ -92,7 +94,7 @@ Compare $\operatorname{Ex}(\mathcal S)$ with the homotopy category of Lurie's ex
 
 ## Order
 
-B0 → B1 → B2 → B3 → B4 and B6 → B5 last. The old plan had B1 → B2 → B3 → B4/B6 → B5, after Paper A. B0 goes first because B1 builds on homology transport, whose definition changed.
+B0 → B1 → B2 → B3 → B4 and B6 → B5 last. The old plan had B1 → B2 → B3 → B4/B6 → B5, after Paper A. B0 went first because B1 builds on homology transport, whose definition changed. Next: B1.
 
 ## Where the old plan's parts went
 
