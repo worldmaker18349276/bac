@@ -533,9 +533,9 @@ def connected_refinement(Kc, lab):
     """Psi = c: coarsest stratification with connected strata refining the
     partition (natural refinement, then split strata into components)."""
     lab = dict(lab)
-    fresh = _fresh(lab)
     while True:
         lab = natural_refinement(Kc, lab)
+        fresh = _fresh(lab)         # after natural_refinement, which adds labels
         parts = defaultdict(set)
         for s, l in lab.items():
             parts[l].add(s)
