@@ -19,7 +19,7 @@ This note answers three questions of yw about Section 4 of Paper B.
 
 **3. Can it be based on homology, which is computable?** (Sections 13–16) Yes, with one more condition. Homology transport alone is not enough: there is a counterexample with monodromy group $S_5$. What is missing is the **loop condition**, a finite check. It is automatic for nilpotent monodromy groups and in low dimensions. With both conditions, Paper A's algorithm still gives the coarsest connected refinement (Theorem 18).
 
-**Recommendation.** Assume homology transport and the loop condition, and define the incidence category as $\mathcal I^{\mathrm r}$ (Section 18).
+**Recommendation.** Assume homology transport and the loop condition, and define the incidence category as $\mathcal I^{\mathrm r}$ (Section 18). Section 22 gives a uniform definition for all transport classes, which contains both conditions and is used in Paper B.
 
 **Status.** Paper B, Sections 4 and 5, is now written on this basis. There $K_S$ is defined directly in $\operatorname{Ex}$, which needs only branch transport; the loop condition enters when morphisms are compared with links. The last step of Theorem 13, on subdivision, is also proved there.
 
@@ -410,3 +410,26 @@ I found neither the finite quotient $\mathcal I^{\mathrm r}$ nor axiom $4'$ in w
 4. Is there an example as in Section 13 of dimension 3, or with fewer than five sheets?
 5. A bound for the size of the groups $\Gamma_T$, and for the cost of the loop condition, in terms of $K$.
 6. Homology transport and the loop condition both pass to links (Paper A; Theorem 11, with $\Gamma_X\subseteq\Gamma_T$ in the link). This should be written as one statement.
+
+# 22. A uniform formulation
+
+**Question (yw).** The loop condition is an extra requirement at the homology level. Is there one definition for all levels, like $\mathcal E$-transport for a transport class $\mathcal E$ in Paper A?
+
+**Definition.** For the class $\mathcal E$ of the branch, homology or homotopy level, $\mathcal S$ is **incidence-$\mathcal E$-stratified** if it has
+
+1. local $\mathcal E$-transport, exactly as in Paper A, and
+2. incidence transport: $H_T(\sigma')\to H_T(\sigma)$ is bijective for all $\sigma\subseteq\sigma'$ in one stratum $S$ and all $T>S$.
+
+Part 2 does not depend on $\mathcal E$: a loop acts on incidences by permuting them, and incidences are components of branches.
+
+| $\mathcal E$ | What part 2 adds to part 1 |
+|:---|:-------|
+| branch | the loop condition; part 1 then follows from part 2 |
+| homology | the loop condition; automatic for nilpotent monodromy or low dimension (Section 14) |
+| homotopy | nothing |
+
+**Minimality.** Given branch transport, part 2 is equivalent to the statement that the stabilizer of a step into $X$ is $\Gamma_X$, that is, that morphisms are visible in links. So nothing weaker suffices.
+
+**Uniform results.** Coarsest connected refinements exist for each $\mathcal E$ (Paper A for part 1, Proposition 17 for part 2), and both parts pass to links (Paper A, Theorem 11).
+
+**Decision (yw).** Applying $\mathcal E$ itself to fibres with incidences would be a stronger condition at the homology level. No theorem needs it, so it is not used.
