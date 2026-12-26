@@ -578,6 +578,26 @@ Let $\mathcal S(\sigma)=S<T$.
 
 So a branch-stratified complex is incidence-$\mathcal E$-stratified if and only if it is $\mathcal E$-stratified and satisfies the loop condition. At the branch level, the first part of the definition follows from the second.
 
+Strata and branches may have homotopy groups in all degrees, but in all of this only components and fundamental groups occur. The reason is that a single incidence has no shape: the incidences at a simplex form a set. Transport along $S$ is a local system of sets, and a local system of sets is determined by the action of loops; spheres of dimension at least two in $S$ cannot act on a set. The same holds for the incidences that enter a given branch.
+
+::: {.proposition name="Incidences depend only on components and loops"}
+Let $\mathcal S(\sigma)<T$, and let $E_T(\sigma)$ be the homotopy fibre over $\tau_T$ of the map $F_\sigma(T)\to T$, $x\mapsto\sigma\cup x$.
+
+1. $H_T(\sigma)$ is the quotient of the set of components $\pi_0E_T(\sigma)$ by the group $K_{\tau_T}$ of invisible loops.
+2. For $x\in X\in\Lambda_\sigma(T)$ and $\tau_T=\sigma\cup x$ there is an exact sequence
+   $$
+   \pi_1(X,x)\longrightarrow\pi_1(T,\tau_T)\longrightarrow\pi_0E_T(\sigma)\longrightarrow\Lambda_\sigma(T)\longrightarrow *.
+   $$
+   So the elements of $H_T(\sigma)$ over $X$ correspond to the cosets $\Gamma_{\tau_T}/\Gamma_X$.
+
+In particular $H_T(\sigma)$ depends only on the set $\Lambda_\sigma(T)$, the group $\Gamma_{\tau_T}$ and its subgroups $\Gamma_X$.
+:::
+
+**Proof.**
+A point of the homotopy fibre is a simplex $\mu\in T$ containing $\sigma$ together with a path in $T$ from $\mu$ to $\tau_T$. Two points lie in one component if and only if $\mu$ can be moved through cofaces of $\sigma$ in $T$ so that the paths become homotopic. So $\pi_0E_T(\sigma)$ is given by pairs $(\mu,u)$ as in the definition of $H_T(\sigma)$, with $u$ in $\operatorname{Ex}(\mu,\tau_T)$ instead of $\operatorname{Hom}_{\mathcal I}(\mu,\tau_T)=K_{\tau_T}\backslash\operatorname{Ex}(\mu,\tau_T)$. This gives (1). The sequence in (2) is the end of the long exact sequence of the fibration, where $T$ is connected; dividing by $K_{\tau_T}$ gives the cosets, by the lemma. $\square$
+
+The sequence ends here because a morphism is a component of a space of ways to go from $\sigma$ to $\tau_T$. The groups $\pi_k(X)$ and $\pi_k(T)$ with $k\geq2$ enter only the homotopy groups of $E_T(\sigma)$ in positive degrees, that is, the deformations between such ways and not the ways themselves. They matter for the shape of the branches, which is the subject of $\mathcal E$, and would matter for a higher category with spaces of morphisms, but not for the incidence category. This is also why incidence transport is the same condition for every $\mathcal E$, and why homology transport alone does not suffice: homology sees $\pi_1(X)$ only through its abelianization, while the subgroup $\Gamma_X$ may be nonabelian.
+
 ::: {.theorem name="Morphisms are local"}
 Let $\mathcal S$ have the local incidence transport property. For $\mathcal S(\sigma)<T$,
 $$
