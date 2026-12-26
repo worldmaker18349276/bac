@@ -54,7 +54,7 @@ Main results so far: exit-homotopy classes compute the localization; monodromy i
 
 ### B1. Decorated incidence category (Section 6; was stage 8)
 
-1. **Branch homology.** Under homology transport each local incidence $X$ carries $H_*(X;\mathbb Z)$, and restriction makes this a functor $D$ on morphisms by precomposition. The decorated incidence set $\Phi^H(\sigma)$ is the set of local incidences with their homology. Put $\mathcal I^H=\operatorname{Ex}/\ker\Phi^H$, with a comparison functor $\mathcal I^H\to\mathcal I$; the group $\Gamma^H$ maps onto $\Gamma$.
+1. **Branch homology.** Under homology transport each local incidence $X$ carries $H_*(X;\mathbb Z)$, and restriction makes this a functor $D$ on morphisms by precomposition. The decorated incidence set $\Phi^H(\sigma)$ is the set of local incidences with their homology. Define $\mathcal I^H$ by the same recursion as $\mathcal I$, but keep the loops that act on the homology, with a comparison functor $\mathcal I^H\to\mathcal I$; the group $\Gamma^H$ maps onto $\Gamma$.
 2. **Cellular axiom.** Every local incidence is a homology ball (boundary type) or a homology sphere (interior type), with a dimension. Then $D$ reduces to type, dimension and an orientation character $\pm1$, and $\Gamma^H$ stays finite. Every stratification can be refined to a cellular one, since singletons are cellular. The pinched ball and the cone on a torus are not cellular until refined.
 3. **Examples.** Interior against boundary point (now distinguished); pinched ball and 3D crescent (not cellular, repaired by one extra stratum); a circle stratum with twisted normal circle (orientation character $-1$ although $\Gamma$ is trivial); the Möbius core.
 4. **Abstract version.** The plain axioms, a decoration functor, and separation including the decoration. Prove that $\mathcal I^H$ satisfies them; update the realization conjecture.
@@ -65,15 +65,14 @@ Related question from yw: cusps such as the pinched ball or the 3D crescent shou
 
 ### B2. Loose ends in the incidence category (Sections 3 and 4)
 
-1. Determine the stabilizer of the $\pi_1(T)$-action on $\operatorname{Ex}(\sigma,\tau)$. The action is transitive on each fibre of $\operatorname{inc}$, but not free. Expected stabilizer: the image of $\pi_1$ of the local incidence.
-2. Describe $\operatorname{Hom}_{\mathcal I}(\sigma,\tau)$ exactly, through the stabilizers of $\operatorname{Aut}(\tau)$.
-3. **Decision for yw:** the kernel of $\Phi$ (current text: canonical, finite) or the finer recursive kernel of the notes (remark "A finer quotient"). Then drop or keep the remark. **[new]** Recommended: the recursive quotient, assuming homology transport and the loop condition. `incidence_category.md` shows that the kernel of $\Phi$ loses the correspondence between chains of morphisms and nested chains of simplices, and that the recursive quotient is a finite category, keeps that correspondence, and makes the part above $\sigma$ the incidence category of its link. Homology transport alone is not enough; both conditions are computable, and Paper A's algorithm still gives the coarsest connected refinement.
-4. Write the Möbius example with a concrete triangulation, as was done for the crescent.
+1. **Done in $\mathcal I$.** Under the loop condition the stabilizer of a morphism is the image of $\pi_1$ of the local incidence ("Morphisms are local"). In $\operatorname{Ex}$ itself the question is open, but not needed.
+2. **Done.** $\operatorname{Hom}_{\mathcal I}(\sigma,\tau)\cong H_T(\sigma)$, same theorem.
+3. **Decided by yw (2026-12-26):** the recursive quotient, on the basis of homology transport and the loop condition. Sections 4 and 5 are rewritten accordingly; the background is in `incidence_category.md`.
+4. The Möbius band in the 3-sphere is written with a concrete triangulation. The Möbius band with its core is still described without one.
 
 ### B3. Realization (Section 5)
 
-1. Complete the acyclic proof: write it on the simplices of $K=\operatorname{sd}N$, or prove that local incidences and transport are invariant under barycentric subdivision.
-2. Nontrivial automorphisms: attempt a construction by induction from the maximal objects downwards, attaching to each stratum a bundle of its normal links over a wedge of circles. Axiom 4 should be what makes the monodromy equal to $\operatorname{Aut}(x)$. Decide whether more axioms are needed; otherwise keep the conjecture. **[new]** `incidence_category.md`, Theorem 13, gives a direct construction for finite categories; only the subdivision step is left.
+**Done.** The theorem on realization covers all finite abstract incidence categories, with automorphisms, with a complete proof on the simplices of the complex. What remains open is the infinite, locally finite case (Section 7).
 
 ### B4. Structure questions (Section 5)
 
@@ -94,7 +93,7 @@ Compare $\operatorname{Ex}(\mathcal S)$ with the homotopy category of Lurie's ex
 
 ## Order
 
-B0 → B1 → B2 → B3 → B4 and B6 → B5 last. The old plan had B1 → B2 → B3 → B4/B6 → B5, after Paper A. B0 went first because B1 builds on homology transport, whose definition changed. Next: B1.
+B0 → B1 → B2 → B3 → B4 and B6 → B5 last. The old plan had B1 → B2 → B3 → B4/B6 → B5, after Paper A. B0 went first because B1 builds on homology transport, whose definition changed. B2 (except the Möbius triangulation) and B3 were done on 2026-12-26 with the rewriting of Sections 4 and 5. Next: B1.
 
 ## Where the old plan's parts went
 

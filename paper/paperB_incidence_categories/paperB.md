@@ -14,7 +14,6 @@ header-includes: |
     \newtheorem{proposition}[theorem]{Proposition}
     \newtheorem{lemma}[theorem]{Lemma}
     \newtheorem{corollary}[theorem]{Corollary}
-    \newtheorem{conjecture}[theorem]{Conjecture}
 
     \theoremstyle{definition}
     \newtheorem{definition}[theorem]{Definition}
@@ -25,7 +24,7 @@ header-includes: |
     ```
 
 abstract: |
-    We describe the incidence structure of a stratified space by a category whose morphisms are local incidences rather than order relations. The space is a locally finite simplicial complex with a combinatorial stratification, and at a simplex the components of the link lying in a higher stratum are the local incidences, or local branches, of that stratum, so that a stratum may meet another in several locally different ways, or meet itself. When these branches are carried bijectively along each stratum, the exit-path category is the localization of the face poset at the inclusions inside strata, and dividing out the loops that act trivially on local incidences gives the incidence category: a directed category with finite monodromy groups, whose morphisms out of a simplex form the incidence poset of its link. Bounded by the empty simplex and a cone point, it plays the role of the face lattice of an abstract polytope: coslices are links, slices are strata seen from inside, intervals are sections, and the diamond condition holds for cells attached to themselves. For regular cell complexes it reduces to the face poset. Extracting these properties as axioms, we define abstract incidence categories, in analogy with abstract polytopes, show that every incidence category is one, and realize the acyclic ones, including all finite abstract polytopes, by stratified simplicial complexes.
+    We describe the incidence structure of a stratified space by a category whose morphisms are local incidences rather than order relations. The space is a locally finite simplicial complex with a combinatorial stratification, and at a simplex the components of the link lying in a higher stratum are the local incidences, or local branches, of that stratum, so that a stratum may meet another in several locally different ways, or meet itself. When these branches are carried bijectively along each stratum, the exit-path category is the localization of the face poset at the inclusions inside strata. Forgetting, from the maximal strata downwards, the loops that have no effect on incidences gives the incidence category, a directed category with finite monodromy groups. We work with homologically stratified complexes satisfying a loop condition, which can be decided by a finite computation; every partition of a finite complex has a coarsest refinement of this kind. Then chains of morphisms correspond to nested chains of simplices, and the morphisms out of a simplex form the incidence category of its link. Bounded by the empty simplex and a cone point, the incidence category plays the role of the face lattice of an abstract polytope: coslices are links, slices are strata seen from inside, intervals are sections, and the diamond condition holds for cells attached to themselves. For regular cell complexes it reduces to the face poset. Extracting axioms, we define abstract incidence categories, in analogy with abstract polytopes, and show that the finite ones are exactly the incidence categories of finite stratified simplicial complexes.
 ...
 
 
@@ -80,7 +79,7 @@ An abstract simplicial complex and an abstract polytope provide two different ap
 
 Our goal is to construct an incidence structure on a stratified space that provides a more flexible representation of face incidences than a partially ordered set. In particular, the hierarchical relations between faces need not be restricted to a strict dimension-by-dimension ordering, and a face may be allowed to touch itself. This requires incidence data that can distinguish multiple, locally different ways in which faces are incident, even when they correspond to the same pair of faces.
 
-The paper is organized as follows. Section 2 recalls combinatorial stratifications, links, local incidences and the transport properties from the companion paper [Huang, *Branch-, Homologically and Homotopically Stratified Simplicial Complexes*], which we refer to as [A]. Section 3 introduces exit paths and constructs the exit-path category as a localization of the face poset; local incidences become a functor on it, and loops in a stratum act on them by monodromy. Section 4 divides the exit-path category by the loops that act trivially on local incidences, which gives the incidence category, bounds it by the empty simplex and a cone point, and describes its coslices, slices and intervals. Section 5 extracts axioms from these properties, defining abstract incidence categories in the way abstract polytopes are defined, shows that incidence categories satisfy them, realizes the acyclic ones by stratified complexes, and compares them with abstract polytopes. Section 6 will refine the incidence category by the homology of the local incidences, and Section 7 discusses further directions.
+The paper is organized as follows. Section 2 recalls combinatorial stratifications, links, local incidences and the transport properties from the companion paper [Huang, *Branch-, Homologically and Homotopically Stratified Simplicial Complexes*], which we refer to as [A]. Section 3 introduces exit paths and constructs the exit-path category as a localization of the face poset; local incidences become a functor on it, and loops in a stratum act on them by monodromy. Section 4 forgets the loops that have no effect on incidences, which gives the incidence category. It introduces the loop condition, under which morphisms and chains of morphisms can be read off in links, shows that homology transport together with the loop condition can be decided and reached by a coarsest refinement, bounds the incidence category by the empty simplex and a cone point, and describes its coslices, slices and intervals. Section 5 extracts axioms from these properties, defining abstract incidence categories in the way abstract polytopes are defined, shows that incidence categories satisfy them, realizes all finite ones by stratified complexes, and compares them with abstract polytopes. Section 6 will refine the incidence category by the homology of the local incidences, and Section 7 discusses further directions.
 
 # Preliminaries
 
@@ -400,7 +399,7 @@ $\operatorname{inc}$ is well defined on $H_\sigma(T)$ and $\operatorname{inc}\la
 
 This is the categorical form of the proposition that chains realize local incidences: once the target is taken up to motion inside $T$, morphisms out of $\sigma$ into $T$ are exactly the local incidences. The morphism sets themselves are larger. For fixed $\tau\in T$, the group $\pi_1(T,\tau)$ acts on $\operatorname{Ex}(\sigma,\tau)$ by post-composition, transitively on each fibre of $\operatorname{inc}$: if $\operatorname{inc}(f)=\operatorname{inc}(f')$, straightening and the lemma on incidence moves give $f'=\langle\bar\beta*\delta*\beta'\rangle\circ f$ with a loop at $\tau$. Loops coming from a local incidence, of the form $\bar\beta*\delta*\beta$ with $\delta$ a loop through cofaces of $\sigma$ inside one local incidence, act trivially, by the lemma on incidence moves with $x=y$.
 
-<!-- rewrite3 TODO: determine the stabilizer exactly (expected: the image of pi_1 of the local incidence, as for the homotopy link of a conically stratified space). -->
+In the incidence category, and under one more condition, these are the only loops with this property; see the theorem that morphisms are local.
 
 ## Skeleton and the improper stratum
 
@@ -423,52 +422,54 @@ For comparison, consider the cylinder $S^1\times[-1,1]$ with core $C=S^1\times\{
 
 # Incidence Category
 
-The exit-path category remembers every hole of every stratum: its automorphism groups are the fundamental groups of the strata. For the incidence structure we keep only the part of a loop that can be seen in the local incidences, that is, its monodromy. Throughout this section we assume the local branch transport property, that is, $K$ is a branch-stratified complex, and that the strata are connected; by the section on the skeleton of the exit-path category, the second assumption can always be arranged by passing to $\mathcal S^{c}=\pi_0\mathcal S$.
+The exit-path category remembers every hole of every stratum: its automorphism groups are the fundamental groups of the strata. For the incidence structure we keep only the part of a loop that can be seen in the incidences with higher strata. Whether a loop is seen depends on which loops of the higher strata have been forgotten before, so the definition proceeds from the maximal strata downwards.
 
-## The incidence set of a simplex
-
-::: {.definition name="Incidence set"}
-For a proper simplex $\sigma$ with $S=\mathcal S(\sigma)$, the **incidence set** of $\sigma$ is
-$$
-\Phi(\sigma)=\coprod_{T\geq S}\Lambda^T(\sigma)=\{*_S\}\sqcup\coprod_{T>S}\Lambda_\sigma(T),
-$$
-the set of all local incidences of higher strata at $\sigma$, together with one point $*_S$ standing for $S$ itself. For a morphism $f:\sigma\to\tau$ of $\operatorname{Ex}(\mathcal S)$, define $\Phi(f):\Phi(\tau)\to\Phi(\sigma)$ on the summand of $T\geq\mathcal S(\tau)$ by $\Lambda^T(f)$.
-:::
-
-The map $\Phi(f)$ sends $*_{\mathcal S(\tau)}$ to $\operatorname{inc}(f)$, the local incidence through which $f$ enters $\mathcal S(\tau)$, or to $*_S$ if $\mathcal S(\tau)=S$, and it sends a local incidence at $\tau$ to the local incidence at $\sigma$ obtained by pulling it back along $f$.
-
-::: {.lemma name="Incidence sets form a functor"}
-$\Phi:\operatorname{Ex}(\mathcal S)^{\mathrm{op}}\to\mathbf{FinSet}$ is a functor into finite sets.
-:::
-
-**Proof.**
-For $f:\sigma\to\tau$ and $T\geq\mathcal S(\tau)$, both $\sigma$ and $\tau$ lie in $P_{\leq T}$, so $\Lambda^T(f)$ is defined by the theorem that transport factors through the exit-path category, and $T\geq\mathcal S(\sigma)$, so its target is a summand of $\Phi(\sigma)$. Functoriality holds summand by summand, because each $\Lambda^T$ is a functor. The set $\Phi(\sigma)$ is finite, because $\operatorname{lk}_K(\sigma)$ is finite and so has finitely many labels and finitely many fibre components. $\square$
+Throughout this section we assume the local branch transport property, that is, $K$ is a branch-stratified complex, and that the strata are connected; by the section on the skeleton of the exit-path category, the second assumption can always be arranged by passing to $\mathcal S^{c}=\pi_0\mathcal S$. This suffices to define the incidence category and to prove that it is finite. For its morphisms and chains of morphisms to be visible in the link of each simplex, one more condition is needed, the loop condition introduced below. We are mainly interested in homologically stratified complexes satisfying the loop condition: both properties can be decided by a finite computation.
 
 ## The incidence category
 
+Only finitely many strata lie above a given stratum, since they all meet the star of any of its simplices, which is finite. So the following definition by recursion makes sense.
+
+::: {.definition name="Invisible loops"}
+Let $\sigma$ be a proper simplex with $S=\mathcal S(\sigma)$, and suppose that $K_\tau\subseteq\pi_1(\mathcal S(\tau),\tau)$ is defined for all $\tau$ with $\mathcal S(\tau)>S$. A loop $n\in\pi_1(S,\sigma)=\operatorname{Aut}_{\operatorname{Ex}}(\sigma)$ is **invisible** if for every morphism $f:\sigma\to\tau$ of $\operatorname{Ex}(\mathcal S)$ with $\mathcal S(\tau)>S$ there is a $k\in K_\tau$ with
+$$
+f\circ n=k\circ f .
+$$
+The set of invisible loops at $\sigma$ is denoted $K_\sigma$.
+:::
+
+If $S$ is maximal, there is no such $f$, and every loop is invisible.
+
+::: {.lemma name="Invisible loops"}
+1. $K_\sigma$ is a normal subgroup of $\pi_1(S,\sigma)$, and $\alpha K_\sigma\alpha^{-1}=K_{\sigma'}$ for every morphism $\alpha:\sigma\to\sigma'$ inside $S$.
+2. For parallel morphisms of $\operatorname{Ex}(\mathcal S)$ put $f\approx f'$ if $f'=k\circ f$ for some $k\in K_\tau$, where $\tau$ is their target. This is a congruence.
+:::
+
+**Proof.**
+(1) We argue by induction from the maximal strata. If $f\circ n=k\circ f$ and $f\circ n'=k'\circ f$, then $f\circ n\circ n'=kk'\circ f$ and $f\circ n^{-1}=k^{-1}\circ f$, so $K_\sigma$ is a subgroup. Let $n\in K_\sigma$ and $f:\sigma'\to\tau$ with $\mathcal S(\tau)>S$. Then $f\circ\alpha:\sigma\to\tau$, so $f\circ\alpha\circ n=k\circ f\circ\alpha$ with $k\in K_\tau$, and $f\circ(\alpha n\alpha^{-1})=k\circ f$. Hence $\alpha K_\sigma\alpha^{-1}\subseteq K_{\sigma'}$, and equality follows with $\alpha^{-1}$. For $\sigma'=\sigma$ this is normality.
+
+(2) $\approx$ is an equivalence relation, since $K_\tau$ is a group. Let $f'=k\circ f$ with $k\in K_\tau$, $h:\rho\to\sigma$ and $g:\tau\to\eta$. Then $f'\circ h=k\circ(f\circ h)$. If $\mathcal S(\eta)>\mathcal S(\tau)$, then $g\circ k=k'\circ g$ with $k'\in K_\eta$ by definition; if $\mathcal S(\eta)=\mathcal S(\tau)$, the same holds with $k'=gkg^{-1}$, by (1). So $g\circ f'=k'\circ g\circ f\approx g\circ f$. $\square$
+
 ::: {.definition name="Incidence category"}
-Two morphisms $f,f':\sigma\to\tau$ of $\operatorname{Ex}(\mathcal S)$ are **incidence equivalent**, $f\approx f'$, if $\Phi(f)=\Phi(f')$. The **incidence category** is the quotient
+The **incidence category** of $\mathcal S$ is the quotient
 $$
 \mathcal I(\mathcal S)=\operatorname{Ex}(\mathcal S)/{\approx}.
 $$
-For a proper simplex $\sigma$ in $S$, the **monodromy group** of $S$ at $\sigma$ is the image
-$$
-\Gamma_\sigma=\operatorname{im}\bigl(\pi_1(S,\sigma)\longrightarrow\operatorname{Sym}\Phi(\sigma)\bigr),
-$$
-that is, $\Gamma_\sigma=\pi_1(S,\sigma)/K_\sigma$ with $K_\sigma$ the loops acting trivially on all local incidences at $\sigma$.
+For a proper simplex $\sigma$ in $S$, the **monodromy group** of $S$ at $\sigma$ is $\Gamma_\sigma=\pi_1(S,\sigma)/K_\sigma$.
 :::
 
-Since $\approx$ is the kernel of a functor, it is a congruence: $f\approx f'$ implies $g\circ f\circ h\approx g\circ f'\circ h$. So $\mathcal I(\mathcal S)$ is a category with the same objects as $\operatorname{Ex}(\mathcal S)$, and $\Phi$ factors through it.
+It has the same objects as $\operatorname{Ex}(\mathcal S)$. By the theorem that transport factors through the exit-path category, $\operatorname{inc}$ is constant on classes, and we use the same notation for morphisms of $\mathcal I(\mathcal S)$.
 
 ::: {.theorem name="Structure of the incidence category"}
 1. $\operatorname{Hom}_{\mathcal I}(\sigma,\tau)\neq\varnothing$ if and only if $\mathcal S(\sigma)\leq\mathcal S(\tau)$.
 2. $\mathcal I(\mathcal S)$ is an EI category, and morphisms in both directions exist only within one stratum, where all morphisms are invertible.
-3. $\operatorname{Aut}_{\mathcal I}(\sigma)=\Gamma_\sigma$. It is a finite group, and for $\sigma,\sigma'$ in one stratum, $\Gamma_\sigma\cong\Gamma_{\sigma'}$ by conjugation with any path in the stratum.
-4. For $S=\mathcal S(\sigma)<T=\mathcal S(\tau)$, the map $\operatorname{inc}$ induces a bijection
+3. For $S=\mathcal S(\sigma)<T=\mathcal S(\tau)$, the map $\operatorname{inc}$ induces a bijection
    $$
    \operatorname{Hom}_{\mathcal I}(\sigma,\tau)/\operatorname{Aut}_{\mathcal I}(\tau)\;\cong\;\Lambda_\sigma(T),
    $$
-   and under it the action of $\operatorname{Aut}_{\mathcal I}(\sigma)=\Gamma_\sigma$ by pre-composition is the monodromy action.
+   and under it the action of $\operatorname{Aut}_{\mathcal I}(\sigma)$ by pre-composition is the monodromy action.
+4. $\operatorname{Aut}_{\mathcal I}(\sigma)=\Gamma_\sigma$, and for $\sigma,\sigma'$ in one stratum, $\Gamma_\sigma\cong\Gamma_{\sigma'}$ by conjugation with any path in the stratum. $\Gamma_\sigma$ acts faithfully by pre-composition on the set of all morphisms of $\mathcal I(\mathcal S)$ from $\sigma$ to simplices of higher strata.
+5. All sets $\operatorname{Hom}_{\mathcal I}(\sigma,\tau)$ are finite. In particular the monodromy groups are finite.
 :::
 
 **Proof.**
@@ -476,11 +477,22 @@ Since $\approx$ is the kernel of a functor, it is a congruence: $f\approx f'$ im
 
 (2) Every morphism of $\mathcal I(\mathcal S)$ is the class of a morphism of $\operatorname{Ex}(\mathcal S)$, and images of isomorphisms are isomorphisms, so the statement follows from the basic properties of the exit-path category.
 
-(3) $\operatorname{Aut}_{\operatorname{Ex}}(\sigma)=\pi_1(S,\sigma)$, and two loops $n,n'$ are identified exactly when $\Phi(n)=\Phi(n')$. Hence $\operatorname{Aut}_{\mathcal I}(\sigma)$ is the image of $\pi_1(S,\sigma)$ in the symmetric group of the finite set $\Phi(\sigma)$. A path $\alpha$ in $S$ from $\sigma$ to $\sigma'$ is an isomorphism, and conjugation by it identifies the two automorphism groups compatibly with $\Phi$.
+(3) The map is surjective, since $\operatorname{inc}\langle(\sigma,\sigma\cup x)\rangle=[x]$, and it is invariant under post-composition with automorphisms of $\tau$. If $\operatorname{inc}(f)=\operatorname{inc}(f')$, then by the remark after the corollary on local incidences as morphisms, $f'=g\circ f$ in $\operatorname{Ex}(\mathcal S)$ for a loop $g$ at $\tau$, so the classes of $f$ and $f'$ lie in one $\operatorname{Aut}_{\mathcal I}(\tau)$-orbit. Finally, $\operatorname{inc}(f\circ n)=\Lambda^T(n)(\operatorname{inc}(f))$ is the monodromy of $n$ applied to $\operatorname{inc}(f)$.
 
-(4) The map $\operatorname{inc}(f)=\Phi(f)(*_T)$ is defined on classes. It is surjective, since $\operatorname{inc}\langle(\sigma,\sigma\cup x)\rangle=[x]$, and it is invariant under post-composition with automorphisms of $\tau$, since these fix $*_T$. If $\operatorname{inc}(f)=\operatorname{inc}(f')$, then by the remark after the corollary on local incidences as morphisms, $f'=g\circ f$ in $\operatorname{Ex}(\mathcal S)$ for a loop $g$ at $\tau$, so the classes of $f$ and $f'$ lie in one $\operatorname{Aut}_{\mathcal I}(\tau)$-orbit. Finally, $\operatorname{inc}(f\circ n)=\Phi(n)(\operatorname{inc}(f))$ is the monodromy of $n$ applied to $\operatorname{inc}(f)$, by the theorem that transport factors through the exit-path category. $\square$
+(4) Two loops $n,n'$ at $\sigma$ are identified exactly when $n'\in K_\sigma n$, which gives the first statement; the second is the lemma. If $f\circ n\approx f$ for all $f:\sigma\to\tau$ into higher strata, then $n$ is invisible by definition, so its class is the identity.
 
-So, in a skeleton with one base simplex $\sigma_S$ for each stratum, the incidence category has the strata as objects, the finite monodromy groups $\Gamma_S=\Gamma_{\sigma_S}$ as automorphism groups, and, up to the automorphisms of the target, the local incidences $\Lambda_{\sigma_S}(T)$ as morphisms $S\to T$, permuted by $\Gamma_S$. The holes of a stratum survive only through their monodromy. As for the exit-path category, the improper stratum is added as an initial object, giving $\mathcal I^+(\mathcal S)$.
+(5) By induction from the maximal strata, let the statement hold for all simplices in strata above $S$. For $\tau$ in such a stratum $T$, $\operatorname{Hom}_{\mathcal I}(\sigma,\tau)$ is a union of orbits of the finite group $\Gamma_\tau$, as many as there are elements of $\Lambda_\sigma(T)$, and this set is finite because $\operatorname{lk}_K(\sigma)$ is. Morphisms to other simplices of $T$ are obtained by composing with isomorphisms, so $\Gamma_\sigma$ acts faithfully already on the finite set $\coprod_{T>S}\operatorname{Hom}_{\mathcal I}(\sigma,\sigma_T)$, with one simplex $\sigma_T$ chosen in each $T$. Hence $\Gamma_\sigma$ is finite, and so is $\operatorname{Hom}_{\mathcal I}(\sigma,\sigma')$ for $\sigma'\in S$, being a coset of it. $\square$
+
+So, in a skeleton with one base simplex $\sigma_S$ for each stratum, the incidence category has the strata as objects, the finite monodromy groups $\Gamma_S=\Gamma_{\sigma_S}$ as automorphism groups, and, up to the automorphisms of the target, the local incidences $\Lambda_{\sigma_S}(T)$ as morphisms $S\to T$, permuted by $\Gamma_S$. The holes of a stratum survive only through their effect on incidences. As for the exit-path category, the improper stratum is added as an initial object, giving $\mathcal I^+(\mathcal S)$.
+
+The quotient is as coarse as item (4) allows, and is determined by it.
+
+::: {.proposition name="Uniqueness of the incidence category"}
+Let $N_\sigma\trianglelefteq\pi_1(\mathcal S(\sigma),\sigma)$ be normal subgroups, compatible with conjugation by paths in strata, such that $f\sim k\circ f$, $k\in N_\tau$, is a congruence on $\operatorname{Ex}(\mathcal S)$. If automorphisms act faithfully on the morphisms to higher strata in the quotient, then $N_\sigma=K_\sigma$ for all $\sigma$.
+:::
+
+**Proof.**
+By induction from the maximal strata, let $N_\tau=K_\tau$ for all $\tau$ in strata above $\mathcal S(\sigma)$. A loop $n$ at $\sigma$ acts trivially on the morphisms to higher strata in the quotient if and only if $f\circ n\in N_\tau\circ f=K_\tau\circ f$ for all $f$, that is, $n\in K_\sigma$. These loops contain $N_\sigma$, since $\sim$ is a congruence, and faithfulness says that they are contained in $N_\sigma$. $\square$
 
 ::: {.proposition name="When the incidence category is a poset"}
 The following are equivalent:
@@ -490,7 +502,7 @@ The following are equivalent:
 :::
 
 **Proof.**
-If (1) holds, every $\Phi(\sigma)$ has one element in each summand, so $\Gamma_\sigma$ is trivial and, by the theorem, $\operatorname{Hom}_{\mathcal I}(\sigma_S,\sigma_T)$ has exactly one element when $S\leq T$ and none otherwise. Conversely, if the skeleton is a poset, all automorphism groups are trivial and the bijection of item (4) shows $\lvert\Lambda_{\sigma_S}(T)\rvert=1$; by transport the same holds at every simplex of $S$. $\square$
+Let (1) hold. By induction from the maximal strata, all $\Gamma_\tau$ with $\mathcal S(\tau)>\mathcal S(\sigma)$ are trivial, so by item (3) of the theorem $\operatorname{Hom}_{\mathcal I}(\sigma,\tau)$ has exactly one element, and $\Gamma_\sigma$, acting faithfully on such sets, is trivial. So a skeleton has exactly one morphism $S\to T$ when $S\leq T$ and none otherwise. Conversely, if the skeleton is a poset, all automorphism groups are trivial and the bijection of item (3) shows $\lvert\Lambda_{\sigma_S}(T)\rvert=1$; by transport the same holds at every simplex of $S$. $\square$
 
 Local separation is thus exactly what the incidence category records beyond the frontier order, together with the monodromy that permutes the separated incidences.
 
@@ -520,17 +532,175 @@ Hence the local incidences at $\sigma$, ordered by "$X$ is followed by $Y$", for
 :::
 
 **Proof.**
-Two morphisms with the same local incidence into $T$ differ by an automorphism of their target, by the theorem on the structure of the incidence category, so "some" and "every" agree in (1).
+Two morphisms with the same local incidence into $T$ differ by an isomorphism of their targets, by the structure theorem, so "some" and "every" agree in (1).
 
-(2) $\Rightarrow$ (1): if $x\in X$ is a face of $y\in Y$, put $f=\langle(\sigma,\sigma\cup x)\rangle$ and $g=\langle(\sigma\cup x,\sigma\cup y)\rangle$; by the lemma, $\operatorname{inc}(g\circ f)=[y]=Y$.
+\(2) $\Rightarrow$ (1): if $x\in X$ is a face of $y\in Y$, put $f=\langle(\sigma,\sigma\cup x)\rangle$ and $g=\langle(\sigma\cup x,\sigma\cup y)\rangle$; by the lemma, $\operatorname{inc}(g\circ f)=[y]=Y$.
 
-(1) $\Rightarrow$ (2): if $T=R$, motion inside $T$ does not change the local incidence, so $Y=X$. Otherwise, by straightening, $f=\langle(\sigma,\sigma\cup x)*\gamma\rangle$ with $x\in X$ and $\gamma$ a path in $T$, and $g=\langle(\tau,\eta')*\beta\rangle$ with $\eta'\in R$ and $\beta$ a path in $R$. The lemma on pushing a path into a higher stratum, applied to $\gamma$ followed by $(\tau,\eta')$, gives $g\circ f=\langle(\sigma,\sigma\cup x,\eta'')*\beta'\rangle=\langle(\sigma,\eta'')*\beta'\rangle$ with $\sigma\cup x\subseteq\eta''\in R$. So $Y=[\eta''\setminus\sigma]$, and $x$ is a face of $\eta''\setminus\sigma\in Y$.
+\(1) $\Rightarrow$ (2): if $T=R$, motion inside $T$ does not change the local incidence, so $Y=X$. Otherwise, by straightening, $f=\langle(\sigma,\sigma\cup x)*\gamma\rangle$ with $x\in X$ and $\gamma$ a path in $T$, and $g=\langle(\tau,\eta')*\beta\rangle$ with $\eta'\in R$ and $\beta$ a path in $R$. The lemma on pushing a path into a higher stratum, applied to $\gamma$ followed by $(\tau,\eta')$, gives $g\circ f=\langle(\sigma,\sigma\cup x,\eta'')*\beta'\rangle=\langle(\sigma,\eta'')*\beta'\rangle$ with $\sigma\cup x\subseteq\eta''\in R$. So $Y=[\eta''\setminus\sigma]$, and $x$ is a face of $\eta''\setminus\sigma\in Y$.
 
-(2) $\Leftrightarrow$ (3): by the theorem that the local frontier property implies link-regularity, $\pi_0\mathcal S_\sigma$ satisfies the frontier condition, so the generating relation of $\preceq$ is already transitive and equals $\preceq$. $\square$
+\(2) $\Leftrightarrow$ (3): by the theorem that the local frontier property implies link-regularity, $\pi_0\mathcal S_\sigma$ satisfies the frontier condition, so the generating relation of $\preceq$ is already transitive and equals $\preceq$. $\square$
 
-An abstract polytope is a bounded poset: the empty face lies below every face and the polytope itself lies above every face. We now bound the incidence category in the same way and read off its local pieces: coslices, slices and intervals.
+## The loop condition
+
+By the structure theorem, the morphisms $\sigma\to\tau$ with local incidence $X$ form one orbit of $\Gamma_\tau$. The orbit may have several elements, which differ by loops in $T=\mathcal S(\tau)$, and we now ask when the link of $\sigma$ knows how many. For $x\in X$ and $\tau=\sigma\cup x$, let
+$$
+\Gamma_X\subseteq\Gamma_\tau
+$$
+be the image of $\pi_1(X,x)$ under $y\mapsto\sigma\cup y$. By the lemma on incidence moves, $\Gamma_X$ fixes the morphism $\langle(\sigma,\sigma\cup x)\rangle$.
+
+If $\sigma\subseteq\sigma'$ lie in one stratum and the transport map sends $X'\in\Lambda_{\sigma'}(T)$ to $X\in\Lambda_\sigma(T)$, then at $\tau=\sigma'\cup x$ with $x\in X'$ we have $\Gamma_{X'}\subseteq\Gamma_X$, because $X'$ is embedded in $X$ by the restriction map.
+
+::: {.definition name="Loop condition"}
+A stratum $S$ satisfies the **loop condition** if $\Gamma_{X'}=\Gamma_X$ for all $\sigma\subseteq\sigma'$ in $S$, all $T>S$, and all $X'\in\Lambda_{\sigma'}(T)$ with image $X\in\Lambda_\sigma(T)$. The stratification satisfies it if all strata do.
+:::
+
+Along a stratum, branch transport says that nothing changes in the number of branches, and the loop condition says that nothing changes in the visible loops of a branch. It is convenient to express both by one set. Fix $\tau_T\in T$. For $\rho$ with $\mathcal S(\rho)\leq T$ let $H_T(\rho)$ be the set of pairs $(\mu,u)$ with
+$$
+\rho\subseteq\mu\in T,\qquad u\in\operatorname{Hom}_{\mathcal I}(\mu,\tau_T),
+$$
+modulo the equivalence relation generated by $(\mu,u)\sim(\mu',u')$ if $\mu\subseteq\mu'$ and $u=u'\circ\langle(\mu,\mu')\rangle$. For $\rho\subseteq\rho'$ there is a map $H_T(\rho')\to H_T(\rho)$, $[\mu,u]\mapsto[\mu,u]$.
+
+::: {.lemma name="Incidences with their loops"}
+Let $\mathcal S(\sigma)=S<T$.
+
+1. $\Gamma_{\tau_T}$ acts on $H_T(\sigma)$ by post-composition. The orbits correspond to the $X\in\Lambda_\sigma(T)$, and the stabilizer of $[\sigma\cup x,u]$ is $u\,\Gamma_X\,u^{-1}$.
+2. $S$ satisfies the loop condition if and only if $H_T(\sigma')\to H_T(\sigma)$ is bijective for all $\sigma\subseteq\sigma'$ in $S$ and all $T>S$.
+:::
+
+**Proof.**
+(1) The simplices $\mu$ of an equivalence class stay in one component of the simplices of $T$ containing $\sigma$, that is, in one $X$, and any two simplices $\sigma\cup x$, $\sigma\cup y$ of $X$ are joined by a path $\delta$ in $X$, along which $(\sigma\cup y,u)\sim(\sigma\cup x,u\circ\langle\delta\rangle)$. So every class over $X$ is represented over a fixed $\sigma\cup x$, two pairs $(\sigma\cup x,u)$ and $(\sigma\cup x,u')$ are equivalent if and only if $u'=u\circ l$ with $l\in\Gamma_X$, and $\Gamma_{\tau_T}$ acts transitively on the $u$.
+
+(2) The map $H_T(\sigma')\to H_T(\sigma)$ is $\Gamma_{\tau_T}$-equivariant and covers the bijection $\Lambda_{\sigma'}(T)\to\Lambda_\sigma(T)$. On the orbit of $X'$ it is a surjection of transitive sets whose stabilizers at $[\sigma'\cup x,u]$ are $u\Gamma_{X'}u^{-1}\subseteq u\Gamma_Xu^{-1}$, so it is bijective if and only if these are equal. $\square$
+
+::: {.theorem name="Morphisms are local"}
+Let $\mathcal S$ satisfy the loop condition. For $\mathcal S(\sigma)<T$,
+$$
+H_T(\sigma)\longrightarrow\operatorname{Hom}_{\mathcal I}(\sigma,\tau_T),\qquad[\mu,u]\longmapsto u\circ\langle(\sigma,\mu)\rangle,
+$$
+is a bijection. Equivalently, for every $X\in\Lambda_\sigma(T)$ and $x\in X$, the stabilizer of $\langle(\sigma,\sigma\cup x)\rangle$ in $\Gamma_{\sigma\cup x}$ is exactly $\Gamma_X$.
+:::
+
+**Proof.**
+The map $e$ of the theorem is well defined, and it is surjective by straightening. Now $H_T$ is a functor on $P_{\leq T}^{\mathrm{op}}$. It inverts the inclusions inside strata below $T$ by the lemma. For $\rho\in T$ every class has a unique representative $(\rho,u)$, so $H_T(\rho)=\operatorname{Hom}_{\mathcal I}(\rho,\tau_T)$, and inclusions inside $T$ are inverted as well. So $H_T$ extends to $\operatorname{Ex}(\mathcal S)_{\leq T}^{\mathrm{op}}$. For $f\in\operatorname{Ex}(\sigma,\tau_T)$ put $e'(f)=H_T(f)(\operatorname{id})\in H_T(\sigma)$, where $\operatorname{id}\in H_T(\tau_T)=\Gamma_{\tau_T}$. If $k\in K_{\tau_T}$, then $H_T(k)$ is composition with $k$, which is the identity on $\Gamma_{\tau_T}$, so $e'(k\circ f)=e'(f)$, and $e'$ is defined on $\operatorname{Hom}_{\mathcal I}(\sigma,\tau_T)$. If $f=u\circ\langle(\sigma,\mu)\rangle$ with $\mu\in T$, then $H_T(u)(\operatorname{id})=[\mu,u]\in H_T(\mu)$, and its image in $H_T(\sigma)$ is $[\mu,u]$. So $e'\circ e=\operatorname{id}$, and $e$ is injective.
+
+Since $e$ is $\Gamma_{\tau_T}$-equivariant, the stabilizers of $[\sigma\cup x,u]$ and of $u\circ\langle(\sigma,\sigma\cup x)\rangle$ agree; by the lemma the first is $u\Gamma_Xu^{-1}$. $\square$
+
+So under the loop condition the number of morphisms $S\to T$ entering through $X$ is the index $[\Gamma_T:\Gamma_X]$, which can be read off in the link of any simplex of $S$. Without it, $\Gamma_X$ can be smaller at some simplices of $S$ than at others, and then the link of a simplex need not show the true number of morphisms.
+
+## When the loop condition holds
+
+::: {.proposition name="Sufficient conditions"}
+A branch-stratified complex satisfies the loop condition in each of the following cases.
+
+1. It has the local homotopy transport property.
+2. It has the local homology transport property, and all monodromy groups are nilpotent, for instance abelian or $p$-groups.
+3. It has the local homology transport property, and $\dim K\leq2$, or $\dim K\leq3$ and the link of every vertex embeds in the $2$-sphere, for instance if $|K|$ is a $3$-manifold with or without boundary.
+:::
+
+**Proof.**
+Let $X'\to X$ be as in the definition of the loop condition, with $X$ a local incidence of $T$.
+
+(1) $X'\to X$ is a homotopy equivalence of connected posets, so it is surjective on $\pi_1$.
+
+(2) $H_1(X')\to H_1(X)$ is surjective, and the abelianization of $\Gamma_X$ is a quotient of $H_1(X)$. Hence $\Gamma_{X'}[\Gamma_X,\Gamma_X]=\Gamma_X$. As a subgroup of a nilpotent group, $\Gamma_X$ is nilpotent, and in a finite nilpotent group the commutator subgroup lies in every maximal subgroup. So $\Gamma_{X'}$ lies in no maximal subgroup, that is, $\Gamma_{X'}=\Gamma_X$.
+
+(3) We show that $X'\to X$ is a homotopy equivalence. On order complexes it is the inclusion of a subcomplex. If $\dim K\leq2$, or if $\sigma$ is not a vertex, these are finite connected graphs. A connected subgraph of a connected graph with the same $H_1$ is obtained by removing trees, each attached at one point, so the inclusion is a homotopy equivalence. If $\sigma$ is a vertex and its link embeds in the $2$-sphere, then $X'\subseteq X$ are connected subcomplexes of a triangulated $2$-sphere. If $X$ is the whole sphere, then so is $X'$, because $H_2(X')\cong H_2(X)$. Otherwise choose regular neighborhoods $N'\subset\operatorname{int}N$ of $X'$ and $X$, which are compact connected planar surfaces with $H_*(N,N')=0$. Let $D$ be one of the disks into which $N'$ divides the rest of the sphere. Every component of $N\cap D$ meets $\partial D$, since $N$ is connected, so $N\cap D$ is a connected planar surface, and by excision its homology relative to $\partial D$ vanishes. Hence it is an annulus, and $N$ retracts to $N'$. $\square$
+
+In particular, if all monodromy groups have order at most two, as in all examples below, homology transport suffices. In general it does not: a homology isomorphism need not be surjective on fundamental groups, and the difference can be visible.
+
+::: {.example name="Homology transport without the loop condition"}
+Let $X'$ be the wedge of two circles $a,m$, and let $X$ be obtained from $X'$ by adding a circle $t$ and a disk attached along $tmt^{-1}at$. The permutations
+$$
+a=(0\,1\,2\,3\,4),\qquad m=(1\,2\,4\,3),\qquad t:\ 0\mapsto3,\ 1\mapsto4,\ 2\mapsto0,\ 3\mapsto2,\ 4\mapsto1
+$$
+satisfy $tmt^{-1}at=1$. They define coverings $\widetilde X\to X$ and $\widetilde X'\to X'$ with five sheets. The subgroup generated by $a$ and $m$ is the group $F_{20}$ of affine maps of $\mathbb Z/5$, of order $20$, while $a,m,t$ generate $S_5$.
+
+The inclusion $X'\to X$ is a homology isomorphism, since the only additional cells are $t$ and the disk, and the total exponent of $t$ in $tmt^{-1}at$ is $1$. So is $\widetilde X'\to\widetilde X$: here the boundary map on the additional cells is a $5\times5$ integer matrix, whose determinant is $\pm1$.
+
+Let $L$ be the mapping cylinder of $\widetilde X\to X$, let $L'\subset L$ be that of $\widetilde X'\to X'$, and
+$$
+K=v*(L\cup w*L')
+$$
+with new vertices $v,w$, suitably triangulated. The strata are $S=\{v,w,vw\}$, then $T$, consisting of the other simplices whose vertices outside $\{v,w\}$ lie in $X$, and $R$, the rest. Along $v\subset vw$ the fibres are, up to homotopy, $X'\to X$ for $T$, $\widetilde X'\to\widetilde X$ for $R$, and $L'\to L$ for $\{T,R\}$, all of them homology isomorphisms. At a simplex of $T$, the stratum $R$ has five local incidences, permuted by the monodromy of the covering, so $\Gamma_T\cong S_5$. There is one local incidence of $T$ at $v$ and one at $vw$, but
+$$
+\Gamma_X=S_5\ \text{ at }v,\qquad\Gamma_{X'}=F_{20}\ \text{ at }vw .
+$$
+So $K$ is homologically stratified, and the loop condition fails. From the link of $vw$ one would expect $[S_5:F_{20}]=6$ morphisms $S\to T$, but there is only one, because the missing loops become available at $v$. We checked this example by computer on a triangulation with $6559$ simplices (`experiments/homology_vs_loops.py`): it is a stratification, homology transport holds, and the loop condition fails.
+:::
+
+Conversely, the loop condition does not imply homology transport, as it says nothing when all monodromy groups are trivial, for instance for the ball with a pinched cavity of [A]. The two conditions are independent refinements of branch transport.
+
+## Computing the incidence category
+
+For finite $K$ the loop condition and the monodromy groups are computed along the recursion that defines them. When a stratum $S$ is reached, $\Gamma_T$ is known for every $T>S$ as a finite permutation group, together with the permutation given by each inclusion inside $T$. For a local incidence $X$ of $T$, a spanning tree and the remaining inclusions give generators of $\Gamma_X$. The loop condition compares two such subgroups, one contained in the other. If it holds, the sets $H_T(\sigma)$ give the morphisms out of $\sigma$, and a spanning tree of $S$ and its remaining inclusions give generators of $\Gamma_S$ as permutations of them. Together with the finite test of homology transport in [A], this makes "homologically stratified with the loop condition" a decidable property, unlike local homotopy transport, which is undecidable in general by [A].
+
+A complex that lacks the property can be refined until it has it, by the algorithm of [A]: starting from the maximal strata, one repeatedly takes a stratum $S$ all of whose strata above have the property, splits off the set of its **bad** simplices, those $\sigma$ for which the condition fails for some $\sigma'\supsetneq\sigma$ in $S$, and passes to the coarsest stratification with connected strata refining the result. The proof of termination and correctness in [A] applies without change, since a step does not affect the strata above $S$. That the output is the coarsest refinement needs an argument, because refining a stratum changes its monodromy group.
+
+::: {.lemma name="Refinement and invisible loops"}
+Let $\mathcal Q$ refine $\mathcal S$, both branch-stratified with connected strata. Then an invisible loop of $\mathcal Q$ is an invisible loop of $\mathcal S$, and $\operatorname{Ex}(\mathcal Q)\to\operatorname{Ex}(\mathcal S)$ induces a functor $\mathcal I(\mathcal Q)\to\mathcal I(\mathcal S)$.
+:::
+
+**Proof.**
+The inclusions inside strata of $\mathcal Q$ are inside strata of $\mathcal S$, which gives the functor on exit-path categories. We argue by induction from the maximal strata of $\mathcal S$. Let $n$ be a loop at $\mu$ that is invisible for $\mathcal Q$, and let $f:\mu\to\nu$ be a morphism of $\operatorname{Ex}(\mathcal S)$ into a higher stratum. By straightening, $f=\beta\circ\langle(\mu,\nu')\rangle$ with $\beta$ inside the stratum of $\nu$. The stratum of $\nu'$ in $\mathcal Q$ is higher than that of $\mu$, so $\langle(\mu,\nu')\rangle\circ n=k\circ\langle(\mu,\nu')\rangle$ with $k$ invisible for $\mathcal Q$, hence for $\mathcal S$ by induction. So $f\circ n=(\beta k\beta^{-1})\circ f$, and $n$ is invisible for $\mathcal S$. The second statement follows. $\square$
+
+::: {.proposition name="Bad pairs must be separated"}
+Let $\mathcal S$ be a stratification with connected strata, $S\in\mathcal S$, and let all strata above $S$ have the local branch transport property. Let $\mathcal Q$ be a branch-stratified refinement of $\mathcal S$ with connected strata and the loop condition. If $\sigma\subseteq\sigma'$ lie in $S$ and in one stratum of $\mathcal Q$, then $H_T(\sigma')\to H_T(\sigma)$, formed in $\mathcal S$, is bijective for every $T>S$.
+:::
+
+**Proof.**
+The sets $H_T$ and the lemma above involve only strata of $\mathcal S$ above $S$, so they are defined. Let $T_i$ be the strata of $\mathcal Q$ contained in $T$, and let $M_i(\sigma)$ be the set of pairs $(\mu,u)$ as in the definition of $H_T(\sigma)$, but with $\mu\in T_i$ and with the relation generated by inclusions inside $T_i$. As in the lemma on incidences with their loops, $\Gamma_{\tau_T}$ acts on $M_i(\sigma)$, the orbits correspond to the local incidences $Y$ of $T_i$ at $\sigma$ in $\mathcal Q$, and the stabilizers are conjugate to the image of $\pi_1(Y)$ in $\Gamma_{\tau_T}$, which by the previous lemma is an image of $\Gamma_Y$. By branch transport and the loop condition for $\mathcal Q$, $M_i(\sigma')\to M_i(\sigma)$ is therefore bijective. The same holds for $M_j(\eta')\to M_j(\eta)$ if $\eta\subseteq\eta'$ lie in one stratum of $\mathcal Q$ below $T_j$.
+
+$H_T(\sigma)$ is the quotient of $\coprod_iM_i(\sigma)$ by the relations $(\eta,u'\circ\langle(\eta,\eta')\rangle)\sim(\eta',u')$ for $\eta\subset\eta'$ in different $T_i,T_j$ with $\sigma\subseteq\eta$. It remains to show that each such relation is the image of one at $\sigma'$. Let $c\in M_i(\sigma)$ be the class of $(\eta,u'\circ\langle(\eta,\eta')\rangle)$ and $d\in M_j(\sigma)$ that of $(\eta',u')$. Since $M_i(\sigma')\to M_i(\sigma)$ is surjective, $c$ has a representative $(\eta_0,u_0)$ with $\sigma'\subseteq\eta_0$, joined to the given one by a path $\eta=\rho_0,\dots,\rho_m=\eta_0$ in $T_i$ through cofaces of $\sigma$, along which the second components are transported. Along this path the bijections between the sets $M_j(\rho_l)$ carry the class of $(\eta',u')$ to the class of some $(\eta_0',u_0')$ with $\eta_0\subset\eta_0'\in T_j$. These bijections are induced by the identity on pairs, so the class in $M_j(\sigma)$ does not change and is $d$; and they are compatible with $(\eta',u')\mapsto u'\circ\langle(\rho_l,\eta')\rangle$, so $u_0=u_0'\circ\langle(\eta_0,\eta_0')\rangle$. This is a relation at $\sigma'$ with image $c\sim d$. $\square$
+
+::: {.theorem name="Coarsest refinements"}
+Let $K$ be finite. Every partition of the proper simplices of $K$ has a coarsest refinement that is a homologically stratified complex with connected strata and the loop condition, and the algorithm computes it.
+:::
+
+**Proof.**
+The output is such a refinement. Let $\mathcal Q$ be another one. We show that $\mathcal Q$ refines every state $\mathcal S$ of the algorithm, as in the theorem on coarsest connected refinements in [A]. Suppose a step splits the stratum $S$, and call a pair $\sigma\subsetneq\sigma'$ in $S$ bad if it violates homology transport, or if $H_T(\sigma')\to H_T(\sigma)$ is not bijective for some $T>S$; by the lemma on incidences with their loops, the second condition covers branch transport together with the loop condition. The proof in [A] rests on three facts. First, a face in $S$ of a bad simplex is bad; this holds for homology isomorphisms and for bijections, by cancellation. Second, a pair in one stratum of $\mathcal Q$ is not bad in $\mathcal S$; this is shown in [A] for homology transport and in the proposition for $H_T$. Third, it follows from the second fact, closure under composition and left cancellation that a coface of a bad simplex in the same stratum of $\mathcal Q$ is bad (*the lemma that badness rises*); a bad simplex violates one of the two conditions, and the argument applies to this one. So a stratum of $\mathcal Q$ that meets the bad set of $S$ is contained in it, and $\mathcal Q$ refines the next state. $\square$
+
+## Chains of morphisms
+
+Monodromy makes it impossible to name the local incidences consistently along a stratum: transporting a name around a loop may change it. It is therefore not obvious which simplices realize a given chain $S_0\to S_1\to\cdots\to S_n$ of morphisms between strata, or when two chains of simplices, starting at different places, realize the same one. The loop condition gives a complete answer.
+
+::: {.definition name="Nested chains and ladders"}
+Let $s=(S_0<S_1<\cdots<S_n)$ be a sequence of strata.
+
+1. $N(s)$ is the poset of **nested chains** $\mu=(\mu_0\subsetneq\cdots\subsetneq\mu_n)$ with $\mu_i\in S_i$, ordered by $\mu\leq\mu'$ if $\mu_i\subseteq\mu'_i$ for all $i$. The simplex $\mu_0$ is the **foot** of $\mu$.
+2. A **ladder** between two chains of morphisms $\sigma_0\xrightarrow{f_1}\cdots\xrightarrow{f_n}\sigma_n$ and $\sigma_0'\xrightarrow{f_1'}\cdots\xrightarrow{f_n'}\sigma_n'$ over $s$ is a family of isomorphisms $a_i:\sigma_i\to\sigma'_i$ with $f_i'\circ a_{i-1}=a_i\circ f_i$ for all $i$.
+:::
+
+A nested chain is regarded as the chain of the morphisms $\langle(\mu_{i-1},\mu_i)\rangle$. If $\mu\leq\mu'$, the inclusions $\mu_i\subseteq\mu_i'$ form a ladder, so a path in $N(s)$ gives a ladder between its ends.
+
+::: {.lemma name="Moving the foot"}
+Let $\mu\in N(s)$.
+
+1. Every path in $S_0$ starting at $\mu_0$ is the path of feet of a path in $N(s)$ starting at $\mu$, up to repetitions.
+2. Let $X$ be the local incidence of $S_1$ at $\mu_0$ containing $\mu_1\setminus\mu_0$. Every path in $S_1$ starting at $\mu_1$ through simplices $\mu_0\cup x$, $x\in X$, is the path of second entries of a path in $N(s)$ starting at $\mu$ with constant foot, up to repetitions.
+:::
+
+**Proof.**
+By induction on $n$; for $n=0$ there is nothing to show. (2) is (1) for the chain $(\mu_1,\dots,\mu_n)$, since all simplices that occur contain $\mu_0$. For (1) it suffices to treat one step from $\mu_0$ to a comparable $\rho\in S_0$. If $\rho\subset\mu_0$, replace $\mu_0$ by $\rho$. If $\mu_0\subset\rho$, transport is surjective on components, so there is $\eta\in S_1$ with $\rho\subseteq\eta$ such that $\eta\setminus\mu_0$ and $\mu_1\setminus\mu_0$ lie in one local incidence $X$ at $\mu_0$. By (2) there is a path in $N(s)$ with constant foot from $\mu$ to some $(\mu_0,\eta,\dots)$, and there the foot may be replaced by $\rho$. $\square$
+
+::: {.theorem name="Chains of morphisms are nested chains"}
+Let $s=(S_0<\cdots<S_n)$.
+
+1. Every chain of morphisms $\sigma_0\to\cdots\to\sigma_n$ of $\mathcal I(\mathcal S)$ over $s$ is joined to a nested chain with foot $\sigma_0$ by a ladder with $a_0=\operatorname{id}$.
+2. If $\mathcal S$ satisfies the loop condition, every ladder in $\mathcal I(\mathcal S)$ between two nested chains is given by a path in $N(s)$.
+
+Hence, under the loop condition, chains of morphisms over $s$ up to isomorphism correspond to the components of $N(s)$, and the automorphisms of a nested chain $\mu$ are the images of $\pi_1(N(s),\mu)$.
+:::
+
+**Proof.**
+(1) By straightening, $f_1=\beta\circ\langle(\sigma_0,\mu_1)\rangle$ with $\beta:\mu_1\to\sigma_1$ inside $S_1$. Replace $\sigma_1$ by $\mu_1$ and $f_2$ by $f_2\circ\beta$, and continue with $f_2\circ\beta$.
+
+(2) Let $(a_i)$ be a ladder from $\mu$ to $\mu'$. Represent $a_0$ by a path in $S_0$ and lift it to a path in $N(s)$ from $\mu$ to a nested chain with foot $\mu_0'$, by the lemma. Dividing by its ladder, we may assume $\mu_0=\mu_0'$ and $a_0=\operatorname{id}$. Then $a_1\circ\langle(\mu_0,\mu_1)\rangle=\langle(\mu_0,\mu'_1)\rangle$, so $\mu_1$ and $\mu_1'$ belong to one local incidence $X$ at $\mu_0$. Lifting a path in $X$ and dividing again, we may assume $\mu_1=\mu_1'$. Now $a_1$ fixes $\langle(\mu_0,\mu_1)\rangle$, so by the theorem that morphisms are local it lies in $\Gamma_X$ and is given by a loop in $X$. Lifting this loop with constant foot and dividing once more, we may assume $a_1=\operatorname{id}$. Continue in the same way with $a_2$, moving only $\mu_2,\dots,\mu_n$, and so on. $\square$
+
+For $n=1$ and a fixed foot this is the correspondence between morphisms and local incidences. For larger $n$ a component of $N(s)$ contains more than a sequence of local incidences at the foot; see the Möbius band in the $3$-sphere below.
 
 ## The bounded incidence category
+
+An abstract polytope is a bounded poset: the empty face lies below every face and the polytope itself lies above every face. We now bound the incidence category in the same way and read off its local pieces: coslices, slices and intervals.
 
 ::: {.definition name="Bounded incidence category"}
 The **bounded incidence category** $\widehat{\mathcal I}(\mathcal S)$ is obtained from $\mathcal I(\mathcal S)$ by adjoining two objects, the improper stratum $\varnothing$ and the **universe** $\mathbb U$, with exactly one morphism $\varnothing\to x$ and exactly one morphism $x\to\mathbb U$ for every object $x$, including $\varnothing\to\mathbb U$, and no other morphisms into $\varnothing$ or out of $\mathbb U$. Correspondingly,
@@ -555,7 +725,7 @@ In the realization, $|CK|$ is the cone on $|K|$, and $|\mathbb U|^\circ=|CK|\set
 Let $K$ be finite.
 
 1. $C\mathcal S$ is a combinatorial stratification of $CK$ with connected strata; its frontier order is that of $\mathcal S$ with $\mathbb U$ added as greatest element.
-2. $C\mathcal S$ has the local branch, homology or homotopy transport property if $\mathcal S$ does.
+2. $C\mathcal S$ has the local branch, homology or homotopy transport property if $\mathcal S$ does, and it satisfies the loop condition if $\mathcal S$ does.
 3. $\mathcal I(\mathcal S)$ is the full subcategory of $\mathcal I(C\mathcal S)$ on the proper simplices of $K$, with the same monodromy groups. For every proper $\sigma\in K$ and every $\eta\in\mathbb U$ there is exactly one morphism $\sigma\to\eta$ in $\mathcal I(C\mathcal S)$, and there is none from $\eta$ to $\sigma$.
 
 Consequently, a skeleton of $\mathcal I^+(C\mathcal S)$ is a skeleton of $\widehat{\mathcal I}(\mathcal S)$, with the stratum $\mathbb U$ of the cone as the universe.
@@ -576,7 +746,7 @@ $$
 $$
 contracts it to $\{u\}$, as $\tau\mapsto\tau\cup\{u\}$ is order-preserving. So the restriction maps over $\mathcal U$ are maps between contractible posets, hence homology isomorphisms. For the stratum $\mathbb U$ there is nothing to check, since no stratum lies above it.
 
-(3) The proper simplices of $K$ form the down-set of $C\mathcal S$ consisting of the strata of $\mathcal S$, so by the basic properties of the exit-path category, $\operatorname{Ex}(\mathcal S)$ is the full subcategory of $\operatorname{Ex}(C\mathcal S)$ on them. The incidence set of $\sigma$ in the cone is $\Phi(\sigma)\sqcup\Lambda_\sigma(\mathbb U)$, where $\Lambda_\sigma(\mathbb U)$ is a single point by (2), and every morphism acts on that point as the identity. So the incidence equivalence is the same, and $\mathcal I(\mathcal S)$ is a full subcategory with the same monodromy groups. The poset $\mathbb U$ has a least element, so $\pi_1(\mathbb U)$ is trivial and $\operatorname{Aut}(\eta)$ is trivial for $\eta\in\mathbb U$. By the structure theorem of the incidence category, $\operatorname{Hom}(\sigma,\eta)/\operatorname{Aut}(\eta)\cong\Lambda_\sigma(\mathbb U)$ is a point, hence so is $\operatorname{Hom}(\sigma,\eta)$; and $\operatorname{Hom}(\eta,\sigma)$ is empty, since $\mathbb U\not\leq\mathcal S(\sigma)$. $\square$
+(3) The proper simplices of $K$ form the down-set of $C\mathcal S$ consisting of the strata of $\mathcal S$, so by the basic properties of the exit-path category, $\operatorname{Ex}(\mathcal S)$ is the full subcategory of $\operatorname{Ex}(C\mathcal S)$ on them. The poset $\mathbb U$ has a least element, so $\pi_1(\mathbb U)$ and $\operatorname{Aut}(\eta)$ are trivial for $\eta\in\mathbb U$. By the corollary on local incidences as morphisms, $\operatorname{Ex}(\sigma,\eta)$ is an orbit of $\pi_1(\mathbb U,\eta)$ for each element of $\Lambda_\sigma(\mathbb U)$, and by (2) this set is a point. So there is exactly one morphism $\sigma\to\eta$, already in the exit-path category. It is fixed by every loop at $\sigma$, so the morphisms into $\mathbb U$ put no condition on invisible loops, and by induction from the maximal strata of $\mathcal S$ the invisible loops at $\sigma$ are the same for $\mathcal S$ and $C\mathcal S$. Hence $\mathcal I(\mathcal S)$ is a full subcategory with the same monodromy groups; $\operatorname{Hom}(\eta,\sigma)$ is empty, since $\mathbb U\not\leq\mathcal S(\sigma)$. This also gives the loop condition in (2): it is unchanged for $T\in\mathcal S$, and for $\mathbb U$ it holds because $\Gamma_{\mathbb U}$ is trivial. $\square$
 
 For instance, if $K$ triangulates the boundary sphere of a convex polytope $P$, then $|CK|\cong P$, and $\mathbb U$ is the interior of $P$: the universe is the polytope itself, its greatest face.
 
@@ -605,13 +775,13 @@ The extra information of $\widehat{\mathcal I}(\mathcal S)$ sits in the local pi
 For an object $x$ of a category $\mathcal C$, the **coslice** $x/\mathcal C$ has as objects the morphisms $f:x\to y$, and as morphisms $f\to f'$ the morphisms $g$ of $\mathcal C$ with $g\circ f=f'$.
 :::
 
-If $\mathcal C=\widehat{\mathcal I}(\mathcal S)$ and $g:f\to f'$, $g':f'\to f$ are morphisms of the coslice, then the targets of $f$ and $f'$ lie in one stratum, $g$ is invertible in $\mathcal C$, and $g^{-1}$ is its inverse in the coslice. So the coslice is directed. Its underlying poset is the incidence structure of the link. For a proper simplex $\sigma$ with $S=\mathcal S(\sigma)$, write
+If $\mathcal C=\widehat{\mathcal I}(\mathcal S)$ and $g:f\to f'$, $g':f'\to f$ are morphisms of the coslice, then the targets of $f$ and $f'$ lie in one stratum, $g$ is invertible in $\mathcal C$, and $g^{-1}$ is its inverse in the coslice. So the coslice is directed. We first describe its underlying poset, and then the whole coslice. For a proper simplex $\sigma$ with $S=\mathcal S(\sigma)$, write
 $$
 \operatorname{lk}_{>S}(\sigma)=\{\tau\in\operatorname{lk}_K(\sigma)\setminus\{\varnothing\}\mid\mathcal S(\sigma\cup\tau)>S\}
 $$
 for the part of the link lying in strata above $S$; it is an up-set of the link, and its pieces in $\pi_0\mathcal S_\sigma$ are the local incidences $\Lambda_\sigma(T)$, $T>S$.
 
-::: {.theorem name="Coslices are links"}
+::: {.theorem name="Underlying posets of coslices"}
 Let $\sigma$ be a proper simplex with $S=\mathcal S(\sigma)$. Then
 $$
 \lfloor\sigma/\widehat{\mathcal I}(\mathcal S)\rfloor\;\cong\;\Phi(\sigma)\sqcup\{\mathbb U\},
@@ -620,13 +790,41 @@ where $\Phi(\sigma)=\{*_S\}\sqcup\coprod_{T>S}\Lambda_\sigma(T)$ is ordered by t
 :::
 
 **Proof.**
-Send an object $f:\sigma\to\tau$ with $\tau$ proper to $\Phi(f)(*_{\mathcal S(\tau)})$, that is, to $\operatorname{inc}(f)$ if $\mathcal S(\tau)>S$ and to $*_S$ if $\mathcal S(\tau)=S$, and send $\sigma\to\mathbb U$ to $\mathbb U$.
+Send an object $f:\sigma\to\tau$ with $\tau$ proper to $\operatorname{inc}(f)$ if $\mathcal S(\tau)>S$ and to $*_S$ if $\mathcal S(\tau)=S$, and send $\sigma\to\mathbb U$ to $\mathbb U$.
 
 Isomorphism classes. If $\mathcal S(\tau)=S$, then $f$ is invertible and $f:\operatorname{id}_\sigma\to f$ is an isomorphism of the coslice, so all such objects form the class of $\operatorname{id}_\sigma$. If $\mathcal S(\tau)=T>S$, then $f\cong f'$ in the coslice exactly when $f'=a\circ f$ for an isomorphism $a$, and by the structure theorem of the incidence category this happens exactly when $\operatorname{inc}(f)=\operatorname{inc}(f')$. Every local incidence occurs, as $\operatorname{inc}\langle(\sigma,\sigma\cup x)\rangle=[x]$. So the classes correspond to $\Phi(\sigma)\sqcup\{\mathbb U\}$.
 
 Order. The class of $\operatorname{id}_\sigma$ is least and $\sigma\to\mathbb U$ is terminal in the coslice. For $f$ and $f'$ with $\operatorname{inc}(f)=X$ and $\operatorname{inc}(f')=Y$, there is a morphism $f\to f'$ if and only if $X\preceq Y$: if $g\circ f=f'$, this is the theorem on incidences out of a simplex; conversely, that theorem gives $g$ with $\operatorname{inc}(g\circ f)=Y$, so $f'=a\circ g\circ f$ for an isomorphism $a$, and $a\circ g:f\to f'$. $\square$
 
-This is the counterpart of the co-face $F_n/F$ of a face $F$ of a polytope, which is the vertex figure when $F$ is a vertex. The coslice remembers more than its underlying poset: its automorphisms are the stabilizers of $\operatorname{Aut}(\tau)$ on morphisms out of $\sigma$.
+This holds for every branch-stratified complex. The coslice remembers more than its underlying poset: the automorphisms of an object $f:\sigma\to\tau$ are the stabilizer of $f$ in $\Gamma_\tau$. Under the loop condition these are the monodromy groups of the link. The link $\operatorname{lk}_K(\sigma)$ is itself a branch-stratified complex with connected strata, by heredity. Write $\mathcal I(\operatorname{lk}_{>S}(\sigma))$ for the full subcategory of its incidence category $\mathcal I(\pi_0\mathcal S_\sigma)$ on the simplices of $\operatorname{lk}_{>S}(\sigma)$, and $(\sigma/\mathcal I(\mathcal S))_{>S}$ for the full subcategory of the coslice on the morphisms into strata above $S$.
+
+::: {.theorem name="Coslices are links"}
+Let $\mathcal S$ satisfy the loop condition, and let $\sigma$ be a proper simplex with $S=\mathcal S(\sigma)$. Then the strata of the link in $\operatorname{lk}_{>S}(\sigma)$ satisfy the loop condition, and $x\mapsto\langle(\sigma,\sigma\cup x)\rangle$ induces an equivalence of categories
+$$
+\mathcal I(\operatorname{lk}_{>S}(\sigma))\;\simeq\;(\sigma/\mathcal I(\mathcal S))_{>S}.
+$$
+:::
+
+**Proof.**
+The isomorphism $x\mapsto\sigma\cup x$ of the link with $U_\sigma$ sends exit paths in $\operatorname{lk}_{>S}(\sigma)$ to exit paths, since each piece $X\in\Lambda_\sigma(T)$ goes into $T$. So it induces a functor $j$ from the exit-path category of $\operatorname{lk}_{>S}(\sigma)$ to $\operatorname{Ex}(\mathcal S)$. We write $K^\sigma$ and $\Gamma^\sigma$ for the invisible loops and monodromy groups of the link.
+
+*Claim.* Let $X\in\Lambda_\sigma(T)$ and $x\in X$.
+
+(a) A loop $n$ in $X$ at $x$ lies in $K^\sigma_x$ if and only if $j(n)\in K_{\sigma\cup x}$. So $j$ induces an isomorphism $\Gamma^\sigma_x\cong\Gamma_X\subseteq\Gamma_{\sigma\cup x}$.
+
+(b) $X$ satisfies the loop condition in the link.
+
+(c) $j$ induces injections $\operatorname{Hom}_{\mathcal I(\operatorname{lk})}(x,y)\to\operatorname{Hom}_{\mathcal I(\mathcal S)}(\sigma\cup x,\sigma\cup y)$ for all $y\in\operatorname{lk}_{>S}(\sigma)$.
+
+We prove the claim by induction from the maximal pieces; let it hold for all pieces $Y\succ X$, say $Y\in\Lambda_\sigma(R)$. The local incidences of $Y$ at $x$ are the $Z\in\Lambda_{\sigma\cup x}(R)$ that are sent into $Y$ by restriction. By (a) for $Y$, the image of $\pi_1(Z)$ in $\Gamma^\sigma_Y$ is mapped isomorphically onto $\Gamma_Z\subseteq\Gamma_R$, taken at a simplex $\sigma\cup x\cup z$, $z\in Z$. So the loop condition for $T$ and $R$ gives the loop condition for $X$ and $Y$, which is (b).
+
+For (c) with $y\in Y$, the map is well defined by (a) for $Y$. Let $h,h'$ be morphisms $x\to y$ of the link with $j(h)=j(h')$ in $\mathcal I(\mathcal S)$. By straightening in the link, $h=u\circ\langle(x,x\cup z)\rangle$ and $h'=u'\circ\langle(x,x\cup z')\rangle$ with $u,u'$ inside $Y$. As $j(h)$ and $j(h')$ have the same local incidence, $z$ and $z'$ lie in one $Z$, and changing $u'$ by a path in $Z$ we may assume $z=z'$. Then $j(u'^{-1}u)$ fixes $\langle(\sigma\cup x,\sigma\cup x\cup z)\rangle$, so it lies in $\Gamma_Z$ by the theorem that morphisms are local. By (a) for $Y$, $u'^{-1}u$ is the class of a loop in $Z$, which fixes $\langle(x,x\cup z)\rangle$. So $h=h'$.
+
+For (a), let $j(n)$ be invisible. Then $j(h\circ n)=j(h)$ for every $h:x\to y$ into a higher piece, so $h\circ n=h$ in $\mathcal I(\operatorname{lk})$ by (c), and $n$ is invisible. Conversely, let $n$ be invisible in the link, and let $f:\sigma\cup x\to\tau$ be a morphism into a stratum $R>T$. By straightening, $f=\beta\circ j(e)$ with $e=\langle(x,x\cup z)\rangle$ and $\beta$ inside $R$. As $e\circ n=e$ in $\mathcal I(\operatorname{lk})$, we get $f\circ j(n)=f$ in $\mathcal I(\mathcal S)$. So $j(n)$ is invisible. Finally, (c) for $y\in X$ follows from (a). This proves the claim.
+
+Now $x\mapsto f_x=\langle(\sigma,\sigma\cup x)\rangle$, $h\mapsto j(h)$ is a functor into the coslice: for a step $x\subseteq y$ or its inverse inside a piece, $j(h)\circ f_x=f_y$ because $\sigma\cup x$, respectively $\sigma\cup y$, can be deleted. It is faithful by (c). It is essentially surjective by straightening: every $f$ out of $\sigma$ into a higher stratum is $\beta\circ f_x$ with $\beta$ invertible. It is full: let $h:\sigma\cup x\to\sigma\cup y$ with $h\circ f_x=f_y$. If $h$ goes from $T$ to a higher stratum, write $h=\beta\circ j\langle(x,x\cup z)\rangle$ with $\beta$ inside that stratum; then $\beta\circ f_{x\cup z}=f_y$, and it suffices to treat $\beta$. So let $h$ lie inside $T$. Then $x$ and $y$ lie in one local incidence $X$. Let $c$ be a path in $X$ from $x$ to $y$. Now $j(c)^{-1}h$ fixes $f_x$, so it lies in $\Gamma_X$ and is the image of a loop in $X$, and $h$ is the image of a path in $X$. $\square$
+
+This is the counterpart of the co-face $F_n/F$ of a face $F$ of a polytope, which is the vertex figure when $F$ is a vertex, and which is again a polytope. For the improper stratum there is nothing to prove, and for $\mathbb U$ one adjoins a terminal object on both sides. In the example of homology transport without the loop condition the theorem fails: at $vw$ the piece over $T$ has the monodromy group $F_{20}$ in the link, and $S_5$ in the coslice.
 
 ::: {.corollary name="Connected links"}
 The underlying poset of $\sigma/\widehat{\mathcal I}(\mathcal S)$ minus its least and greatest elements is connected if and only if $\operatorname{lk}_{>S}(\sigma)$ is nonempty and connected.
@@ -690,7 +888,7 @@ Let $\varphi:\sigma\to\tau$ be a morphism of $\widehat{\mathcal I}(\mathcal S)$.
 **Proof.**
 (1) The morphisms into $\mathbb U$ and out of $\varnothing$ are unique, so a factorization is determined by its first, respectively second, component.
 
-(2) A morphism $k:(g,h)\to(g',h')$ satisfies $k\circ g=g'$, so $[g]\leq[g']$, and $[g]\leq[\varphi]$ because $h\circ g=\varphi$. For surjectivity, let $X\leq[\varphi]$ and choose $g$ with $[g]=X$. By the theorem that coslices are links there is $h'$ with $[h'\circ g]=[\varphi]$, so $\varphi=a\circ h'\circ g$ for an isomorphism $a$, and $(g,a\circ h')$ is a factorization of $\varphi$ over $X$. $\square$
+(2) A morphism $k:(g,h)\to(g',h')$ satisfies $k\circ g=g'$, so $[g]\leq[g']$, and $[g]\leq[\varphi]$ because $h\circ g=\varphi$. For surjectivity, let $X\leq[\varphi]$ and choose $g$ with $[g]=X$. By the theorem on underlying posets of coslices there is $h'$ with $[h'\circ g]=[\varphi]$, so $\varphi=a\circ h'\circ g$ for an isomorphism $a$, and $(g,a\circ h')$ is a factorization of $\varphi$ over $X$. $\square$
 
 The surjection in (2) need not be injective: a factorization through $X$ also records which way the second leg enters $\tau$'s stratum. This is where the category keeps more than the posets of its links.
 
@@ -714,12 +912,12 @@ If all monodromy groups are trivial, then a skeleton of $\widehat{\mathcal I}(\m
 :::
 
 **Proof.**
-With $\operatorname{Aut}(\sigma_T)=\Gamma_{\sigma_T}$ trivial, item (4) of the structure theorem identifies $\operatorname{Hom}(\sigma_S,\sigma_T)$ with $\Lambda_{\sigma_S}(T)$. There are no nonidentity endomorphisms, and morphisms in both directions exist only between equal objects of the skeleton, so the skeleton is acyclic; it is bounded by $\varnothing$ and $\mathbb U$. The composite of $X\in\Lambda_{\sigma_S}(T)$ and $Y\in\Lambda_{\sigma_T}(R)$ is obtained by moving $\sigma_T$ inside $T$ to a simplex $\sigma_S\cup x$ with $x\in X$, transporting $Y$ along this path, and restricting from $\sigma_S\cup x$ to $\sigma_S$, by the lemma that composition is restriction. $\square$
+With $\operatorname{Aut}(\sigma_T)=\Gamma_{\sigma_T}$ trivial, item (3) of the structure theorem identifies $\operatorname{Hom}(\sigma_S,\sigma_T)$ with $\Lambda_{\sigma_S}(T)$. There are no nonidentity endomorphisms, and morphisms in both directions exist only between equal objects of the skeleton, so the skeleton is acyclic; it is bounded by $\varnothing$ and $\mathbb U$. The composite of $X\in\Lambda_{\sigma_S}(T)$ and $Y\in\Lambda_{\sigma_T}(R)$ is obtained by moving $\sigma_T$ inside $T$ to a simplex $\sigma_S\cup x$ with $x\in X$, transporting $Y$ along this path, and restricting from $\sigma_S\cup x$ to $\sigma_S$, by the lemma that composition is restriction. $\square$
 
 ## Examples
 
 ::: {.example name="Möbius band and the cylinder with a tube"}
-In the Möbius band of the section on the exit-path category, $\Phi(v)$ for a vertex $v$ of the core $C$ consists of $*_C$ and the two sides of the core, and the generator of $\pi_1(C)$ swaps the two sides. Hence $\Gamma_C=\mathbb Z/2$, there are two morphisms $C\to T$ in $\mathcal I(\mathcal S)$, and $\Gamma_C$ exchanges them. The top stratum $T$ has $\Phi=\{*_T\}$, so $\Gamma_T=1$: its hole is forgotten. For the cylinder with a tube, $\Gamma_C=1$ and there are again two morphisms $C\to T'$, now not related by any automorphism. The two incidence categories are not equivalent.
+In the Möbius band of the section on the exit-path category, the top stratum $T$ is maximal, so all its loops are invisible and $\Gamma_T=1$: its hole is forgotten. Hence there are two morphisms $C\to T$ in $\mathcal I(\mathcal S)$, the two sides of the core. The generator of $\pi_1(C)$ swaps them, so $\Gamma_C=\mathbb Z/2$. For the cylinder with a tube, $\Gamma_C=1$ and there are again two morphisms $C\to T'$, now not related by any automorphism. The two incidence categories are not equivalent.
 :::
 
 ::: {.example name="Crescent"}
@@ -737,14 +935,20 @@ The part $\operatorname{lk}_{>P}(0)$ of the link is the union of two disjoint ed
 :::
 
 ::: {.example name="A collar"}
-Let $S$ be the boundary circle of a closed annulus $S^1\times[0,1]$ and $T=S^1\times(0,1)$, with the other boundary circle a third stratum. At every simplex of $S$ there is one local incidence of $T$, so $\pi_1(S)\cong\mathbb Z$ acts trivially, $\Gamma_S=1$ and $\operatorname{Hom}_{\mathcal I}(S,T)$ has one element. In the exit-path category, by contrast, $\operatorname{Aut}(S)\cong\mathbb Z$ and $\operatorname{Hom}(S,T)$ is infinite. The hole of the annulus is invisible to the incidences and disappears.
+Let $S$ be the boundary circle of a closed annulus $S^1\times[0,1]$ and $T=S^1\times(0,1)$, with the other boundary circle a third stratum. $T$ is maximal, so $\Gamma_T=1$. At every simplex of $S$ there is one local incidence of $T$, so $\operatorname{Hom}_{\mathcal I}(S,T)$ has one element, $\pi_1(S)\cong\mathbb Z$ acts trivially on it, and $\Gamma_S=1$. In the exit-path category, by contrast, $\operatorname{Aut}(S)\cong\mathbb Z$ and $\operatorname{Hom}(S,T)$ is infinite. The hole of the annulus is invisible to the incidences and disappears.
 :::
 
-::: {.remark name="A finer quotient"}
-The relation $\approx$ identifies two morphisms as soon as they act in the same way on local incidences. One may instead quotient only by loops $n$ at $\sigma$ such that $f\circ n=b\circ f$ with $b$ again such a loop at the target, for every exit $f$, recursively from the maximal strata downwards. This kills fewer loops when restriction maps $\Lambda_\tau(R)\to\Lambda_\sigma(R)$ fail to be injective, but its congruence property and finiteness require further work. We use $\Phi$, which is canonical, and for which these properties are immediate.
+::: {.example name="Möbius band in the 3-sphere"}
+Let $K$ be the boundary of the $4$-simplex on the vertices $0,\dots,4$, and let $M$ be the subcomplex of the five triangles $\{i,i+1,i+2\}$, indices modulo $5$, which is a Möbius band. The strata are $B=\partial M$, consisting of the vertices and the edges $\{i,i+2\}$, the interior $M^\circ$, consisting of the triangles and the edges $\{i,i+1\}$, and the complement $R$; so $B<M^\circ<R$. This is a homologically stratified complex, and its monodromy groups are $\Gamma_R=1$, $\Gamma_{M^\circ}=\mathbb Z/2$, exchanging the two sides of $M$, and $\Gamma_B=1$.
+
+At a simplex of $B$ there is one local incidence of $M^\circ$, a contractible one, so $\Gamma_X=1$, and there are $[\Gamma_{M^\circ}:\Gamma_X]=2$ morphisms $B\to M^\circ$, exchanged by $\Gamma_{M^\circ}$. There are two morphisms $M^\circ\to R$, the two sides, and one morphism $B\to R$, since at the boundary the two sides are connected around the edge of $M$. A loop around $B$ runs twice around the core, so it does not exchange the sides, and $\Gamma_B=1$.
+
+At every simplex $\sigma$ of $B$, the nested chains $\sigma\subset\rho\subset\eta$ over $B<M^\circ<R$ form two components, one for each side of $M$. They have the same local incidences of $M^\circ$ and of $R$ at $\sigma$. The two morphisms $B\to M^\circ$ are needed to tell them apart: in the incidence category there are two isomorphism classes of chains $B\to M^\circ\to R$, as the theorem on chains of morphisms requires.
 :::
 
-<!-- rewrite3 TODO (stage 4): (1) compare with the recursive kernel above and decide which one the paper keeps; (2) describe Hom_I(sigma,tau) exactly (stabilizers of Aut(tau)); (3) the Möbius example written out with a concrete triangulation (the crescent is done). -->
+::: {.remark name="A coarser quotient"}
+Let $\Phi(f)$ denote the action of a morphism $f:\sigma\to\tau$ on local incidences, $\Lambda^T(f):\Lambda^T(\tau)\to\Lambda^T(\sigma)$ for all $T\geq\mathcal S(\tau)$. One could identify morphisms $f,f'$ with $\Phi(f)=\Phi(f')$. This is simpler to define, but too coarse. In the previous example it identifies the two morphisms $B\to M^\circ$, so that the two sides of $M$ give the same chain, and $\operatorname{Aut}(M^\circ)=\mathbb Z/2$ fixes the morphism $B\to M^\circ$, although the piece over $M^\circ$ in the link of a simplex of $B$ is contractible. So neither the theorem on chains of morphisms nor the theorem that coslices are links holds for it.
+:::
 
 
 # Abstract Incidence Category
@@ -759,23 +963,35 @@ An **abstract incidence category** is a category $\mathcal C$ satisfying the fol
 1. **Bounded:** $\mathcal C$ has an initial object $\varnothing$ and a terminal object $\mathbb U$. Objects not isomorphic to $\varnothing$ or $\mathbb U$ are **proper**.
 2. **Directed:** if there are morphisms $x\to y$ and $y\to x$, then every morphism between $x$ and $y$ is an isomorphism.
 3. **Locally finite:** for every proper object $x$, the coslice $x/\mathcal C$ has finitely many isomorphism classes of objects.
-4. **Separated by incidences:** two parallel morphisms $f,f':x\to y$ are equal if $[g\circ f]=[g\circ f']$ in $\lfloor x/\mathcal C\rfloor$ for every morphism $g$ out of $y$.
+4. **No invisible automorphisms:** for every proper object $x$, an automorphism $a$ of $x$ is the identity if $f\circ a=f$ for every morphism $f$ from $x$ to a proper object not isomorphic to $x$.
 :::
 
-Axiom 2 makes the underlying poset $\lfloor\mathcal C\rfloor$ well defined and makes every endomorphism an automorphism. Axiom 4 says that a morphism $f:x\to y$ is determined by the map
-$$
-f^*:\lfloor y/\mathcal C\rfloor\longrightarrow\lfloor x/\mathcal C\rfloor,\qquad[g]\longmapsto[g\circ f],
-$$
-which is well defined because $[a\circ g\circ f]=[g\circ f]$ for an isomorphism $a$. Taking $g=\operatorname{id}_y$ shows that the class $[f]$ is part of this data. Applied to automorphisms, axiom 4 says that $\operatorname{Aut}(x)$ acts faithfully on the finite set $\lfloor x/\mathcal C\rfloor$; in particular, automorphism groups of proper objects are finite, and so are the Hom-sets between proper objects, since $\operatorname{Hom}(x,y)/\operatorname{Aut}(y)$ embeds into $\lfloor x/\mathcal C\rfloor$.
+Axiom 2 makes the underlying poset $\lfloor\mathcal C\rfloor$ well defined and makes every endomorphism an automorphism. Axiom 4 says that $\operatorname{Aut}(x)$ acts faithfully on the morphisms from $x$ to higher proper objects. In particular, a maximal proper object has no nontrivial automorphisms.
+
+::: {.proposition name="Finiteness"}
+In an abstract incidence category, all sets $\operatorname{Hom}(x,y)$ with $x,y$ proper are finite.
+:::
+
+**Proof.**
+By axiom 3, finitely many isomorphism classes of objects lie above a proper object $x$; we argue by induction on their number. Let $y$ be proper with $[y]>[x]$. By induction $\operatorname{Aut}(y)$ is finite. Two morphisms $f,f':x\to y$ are isomorphic in the coslice exactly when they lie in one orbit of $\operatorname{Aut}(y)$, so by axiom 3 there are finitely many orbits, and $\operatorname{Hom}(x,y)$ is finite. By axiom 4, $\operatorname{Aut}(x)$ acts faithfully on the finite union of these sets over representatives $y$ of the classes above $x$, so it is finite. $\square$
 
 The axioms compare with those of a bounded poset as follows:
 
 - **Reflexivity, antisymmetry, transitivity** become identities, axiom 2 and composition. A poset allows at most one relation between two elements; a category may have several parallel morphisms, the several ways in which two strata are incident, and automorphisms, their monodromy.
 - **Least and greatest elements** become an initial and a terminal object: there is exactly one morphism out of $\varnothing$ and exactly one into $\mathbb U$. In the geometric setting, the uniqueness of $\varnothing\to x$ expresses that strata are connected.
 - **Local finiteness** is the counterpart of finite sections; here it is required only of coslices, as $K$ is locally finite.
-- **Separation** has no counterpart for posets, where it holds trivially. It says that the only information carried by a morphism is how it acts on incidences, which is exactly how the incidence category was obtained from the exit-path category.
+- **Axiom 4** has no counterpart for posets, where it holds trivially. It says that an automorphism carries no information besides its effect on incidences, which is exactly how the incidence category was obtained from the exit-path category.
 
-A bounded poset, regarded as a thin category, is an abstract incidence category as soon as its upper sets $\{y\geq x\}$ are finite for proper $x$; in particular the face lattice of every finite abstract polytope is one. An abstract incidence category with trivial automorphism groups is a bounded acyclic category, and for these axiom 4 holds automatically, by taking $g=\operatorname{id}_y$.
+A bounded poset, regarded as a thin category, is an abstract incidence category as soon as its upper sets $\{y\geq x\}$ are finite for proper $x$; in particular the face lattice of every finite abstract polytope is one. An abstract incidence category with trivial automorphism groups is a bounded acyclic category, and for these axiom 4 is empty.
+
+The co-face of a face of an abstract polytope is an abstract polytope. The same holds here.
+
+::: {.proposition name="Coslices are abstract incidence categories"}
+For every proper object $x$ of an abstract incidence category $\mathcal C$, the coslice $x/\mathcal C$ is an abstract incidence category.
+:::
+
+**Proof.**
+The object $\operatorname{id}_x$ is initial and $x\to\mathbb U$ is terminal; by axiom 2, the objects isomorphic to $\operatorname{id}_x$ are the isomorphisms $x\to y$, so the proper objects are the $f:x\to y$ with $y$ proper and $[y]>[x]$. Let $g:f\to f'$ and $g':f'\to f$. Then $g$ is an isomorphism of $\mathcal C$ by axiom 2, and hence of the coslice. The coslice of $x/\mathcal C$ at $f:x\to y$ is $y/\mathcal C$, which gives axiom 3. An automorphism of $f$ is an automorphism $a$ of $y$ with $a\circ f=f$. Every morphism $g:y\to z$ with $z$ proper and $[z]>[y]$ is a morphism $f\to g\circ f$ of the coslice. So if $a$ fixes all morphisms from $f$ to higher proper objects of the coslice, it fixes all these $g$, and $a=\operatorname{id}$ by axiom 4 for $\mathcal C$. $\square$
 
 ## Incidence categories are abstract
 
@@ -784,38 +1000,91 @@ Let $\mathcal S$ be a combinatorial stratification of a locally finite simplicia
 :::
 
 **Proof.**
-Axiom 1 holds by construction. Axiom 2 is item (2) of the structure theorem of the incidence category, together with the uniqueness of morphisms out of $\varnothing$ and into $\mathbb U$. For a proper simplex $\sigma$, the theorem that coslices are links identifies $\lfloor\sigma/\widehat{\mathcal I}(\mathcal S)\rfloor$ with $\Phi(\sigma)\sqcup\{\mathbb U\}$, which is finite; this is axiom 3. Under this identification, the class of $g:\tau\to\eta$ is $\Phi(g)(*)$, the point of $\Phi(\tau)$ that $g$ picks out, and by functoriality of $\Phi$,
-$$
-\Phi(f)\bigl(\Phi(g)(*)\bigr)=\Phi(g\circ f)(*),
-$$
-so $f^*$ is $\Phi(f)$, extended by $\mathbb U\mapsto\mathbb U$. Two parallel morphisms of $\mathcal I(\mathcal S)$ with $\Phi(f)=\Phi(f')$ are equal by the definition of the incidence category, which is axiom 4; for morphisms involving $\varnothing$ or $\mathbb U$ it holds because these are unique. The underlying poset is the proposition that the underlying poset is the frontier order. $\square$
+Axiom 1 holds by construction. Axiom 2 is item (2) of the structure theorem of the incidence category, together with the uniqueness of morphisms out of $\varnothing$ and into $\mathbb U$. For a proper simplex $\sigma$, the theorem on underlying posets of coslices identifies $\lfloor\sigma/\widehat{\mathcal I}(\mathcal S)\rfloor$ with $\Phi(\sigma)\sqcup\{\mathbb U\}$, which is finite; this is axiom 3. Axiom 4 is item (4) of the structure theorem. The underlying poset is the proposition that the underlying poset is the frontier order. $\square$
 
-Each axiom is therefore necessary for realization: the theorem shows that no stratified complex has an incidence category violating one of them. For example, a category with a maximal proper object $x$ and $\operatorname{Aut}(x)=\mathbb Z/2$ satisfies axioms 1 to 3 but not 4, since $\lfloor x/\mathcal C\rfloor$ consists of $[\operatorname{id}_x]$ and $\mathbb U$ only and so cannot see the automorphism; geometrically, the loops of a maximal stratum have no incidences to act on, and are forgotten.
+Each axiom is therefore necessary for realization: no stratified complex has an incidence category violating one of them. For example, a category with a maximal proper object $x$ and $\operatorname{Aut}(x)=\mathbb Z/2$ satisfies axioms 1 to 3 but not 4; geometrically, the loops of a maximal stratum have no incidences to act on, and are forgotten.
 
 ## Realization
 
-The converse asks for a stratified complex with a given abstract incidence category. For acyclic categories, the nerve provides one, in the same way as the order complex realizes a poset.
+The converse holds for finite categories: every finite abstract incidence category is the bounded incidence category of a finite stratified complex. For a poset, the order complex of its proper part provides one. For a category with automorphisms the nerve is infinite, and its strata would have the automorphism groups as fundamental groups. We need less: a stratum may have any finite complex with a fundamental group that maps onto $\operatorname{Aut}(x)$, since the loops acting trivially are forgotten. So we keep only a finite part of the nerve.
 
-::: {.theorem name="Realization of acyclic incidence categories"}
-Let $\mathcal C$ be a finite abstract incidence category with trivial automorphism groups, that is, a finite bounded acyclic category. Then there are a finite simplicial complex $K$ and a stratification $\mathcal S$ with the local homotopy transport property and connected, contractible strata, such that $\widehat{\mathcal I}(\mathcal S)$ is equivalent to $\mathcal C$.
+::: {.theorem name="Realization"}
+Let $\mathcal C$ be a finite abstract incidence category. Then there are a finite simplicial complex $K$ and a stratification $\mathcal S$ of $K$ with connected strata and the local homotopy transport property, such that $\widehat{\mathcal I}(\mathcal S)$ is equivalent to $\mathcal C$.
 :::
 
-**Proof (sketch).**
-Let $\mathcal C^\circ$ be the full subcategory of proper objects, and let $N$ be its nerve, with the nondegenerate simplices the chains $c=(x_0\to x_1\to\cdots\to x_k)$ of composable nonidentity morphisms. Since $\mathcal C^\circ$ is acyclic, $N$ is a regular $\Delta$-complex, and its barycentric subdivision $K$ is a simplicial complex [Kozlov, *Combinatorial Algebraic Topology*, ch. 10]. Label a simplex of $K$, a chain $c_0<\cdots<c_m$ of simplices of $N$, by the last object $t(c_m)$ of its top simplex; equivalently, the stratum $S_x$ consists of the open cells of $N$ ending at $x$. A face of $c$ ends at an object $x_i$ with a morphism $x_i\to t(c)$, so the labelling is order-preserving, and it is open, since a chain ending at $x$ extends by any morphism $x\to y$. By the proposition on stratifications as labellings, we obtain a stratification with frontier poset $\lfloor\mathcal C^\circ\rfloor$.
+By the proposition on sufficient conditions, $K$ is then also homologically stratified and satisfies the loop condition. So the axioms describe exactly the finite bounded incidence categories of finite homologically stratified complexes with the loop condition, or of finite branch-stratified complexes, up to equivalence.
 
-The stratum $S_x$ is the open cone, with apex the vertex $(x)$, on the nerve of the proper part of the slice $\mathcal C^\circ/x$, so it is connected and contractible, and all monodromy groups are trivial. Let $c$ be a cell ending at $x$ and $y$ an object with a morphism $x\to y$. A cell $d$ containing $c$ and ending at $y$ contains $x$, and the part of $d$ from $x$ to $y$ composes to a morphism $f(d):x\to y$. The cells over $y$ near $c$ fall into the classes $f(d)=f$, one for every $f\in\operatorname{Hom}(x,y)$, and each class has the least element obtained by appending $f$ to $c$. So each local incidence is contractible, $\Lambda_c(y)\cong\operatorname{Hom}(x,y)$, and restriction along the stratum preserves $f$; hence transport maps are homotopy equivalences. By the structure theorem of the incidence category, $\operatorname{Hom}_{\mathcal I}(x,y)\cong\operatorname{Hom}_{\mathcal C}(x,y)$, and composition agrees by the lemma that composition is restriction: the face $x\to z$ of the $2$-simplex $x\xrightarrow{f}y\xrightarrow{g}z$ is $g\circ f$. Adjoining $\varnothing$ and $\mathbb U$ gives $\widehat{\mathcal I}(\mathcal S)\simeq\mathcal C$. $\square$
+*Construction.* We may assume that $\mathcal C$ is skeletal. Let $\mathcal C^\circ$ be the full subcategory of proper objects, and write $x<y$ if $x\neq y$ and $\operatorname{Hom}(x,y)\neq\varnothing$. Consider chains
+$$
+c=(x_0\xrightarrow{f_1}x_1\xrightarrow{f_2}\cdots\xrightarrow{f_k}x_k)
+$$
+of nonidentity morphisms of $\mathcal C^\circ$ in which no two consecutive morphisms are automorphisms. There are finitely many. A **face** of $c$ is obtained by choosing a nonempty subset of its positions and composing the morphisms in between. It is again such a chain: a composite of consecutive morphisms, not all automorphisms, is a morphism between different objects, so the automorphisms of a face are single automorphisms $f_i$ of $c$, and two consecutive ones would be consecutive in $c$.
 
-<!-- rewrite3 TODO (realization): the sketch works on the cells of the Delta-complex N; write the fibres and transport maps out on the simplices of K = sd N (or prove that local incidences and transport are invariant under barycentric subdivision). -->
+Let $E$ be the category whose objects are these chains, and whose morphisms $c\to d$ are the choices of positions in $d$ that give the face $c$. It is a finite category without nonidentity endomorphisms, since a morphism $c\to d$ other than an identity makes the chain longer; there may be several morphisms $c\to d$, as for the two ends $(x)$ of the chain $x\xrightarrow{a}x$. Let $Q$ be the poset of sequences
+$$
+e=(c_0\to c_1\to\cdots\to c_m)
+$$
+of nonidentity morphisms of $E$, ordered by passing to subsequences with composed morphisms. Since the objects $c_i$ of a sequence are pairwise different, a subsequence is determined by its set of objects, and $Q$ is indeed a poset. Let $K$ be the order complex of $Q$. A proper simplex of $K$ is a chain $\kappa=(e^0<\cdots<e^r)$ in $Q$. Let $c(\kappa)$ be the last object of the sequence $e^r$, and let $t(\kappa)$ be the last object of the chain $c(\kappa)$. The strata are
+$$
+S_x=\{\kappa\mid t(\kappa)=x\},\qquad x\in\mathcal C^\circ .
+$$
 
-For a finite bounded poset, $N$ is already the order complex of its proper part, and $S_x$ consists of the chains with maximum $x$. Hence every finite abstract polytope is the bounded incidence category of a stratified complex, namely of its own order complex, the barycentric subdivision of the polytope, stratified by the maximal face of each chain. So the geometry of an incidence structure, its order complex, has that incidence structure again.
+If $\kappa\subseteq\kappa'$, then $e^r\leq e'^{r'}$, so $c(\kappa)$ occurs in the sequence $e'^{r'}$, and the composite of the morphisms after it is a morphism $c(\kappa)\to c(\kappa')$ of $E$. This defines a functor $c:P\to E$ on the poset $P$ of proper simplices of $K$. A morphism $c\to d$ of $E$ sends the last position of $c$ to a position of $d$, and the composite of the morphisms of $d$ after this position is a morphism of $\mathcal C^\circ$ between the last objects. This defines a functor $E\to\mathcal C^\circ$, and we write
+$$
+\Psi:P\longrightarrow\mathcal C^\circ
+$$
+for the composite. It is $t$ on objects.
 
-With nontrivial automorphisms the nerve does not suffice: the nerve of a category with a nontrivial finite automorphism group is infinite, and its strata have the automorphism groups themselves as fundamental groups, without regard to their action. The incidence category needs less. Only the image $\Gamma_x$ of $\pi_1$ in the permutations of the incidences matters, so a stratum can be any finite complex whose fundamental group maps onto $\operatorname{Aut}(x)$, for instance a wedge of circles, one for each generator, with the higher strata attached along it so that going around a circle permutes the incidences as the generator does. The Möbius band is the simplest instance: one circle, with the two sides of the core exchanged.
-
-::: {.conjecture name="Realization"}
-Every finite abstract incidence category is equivalent to $\widehat{\mathcal I}(\mathcal S)$ for some stratification $\mathcal S$ of a finite simplicial complex with the local homotopy transport property.
+::: {.lemma name="Strata and fibres of the realization"}
+1. The $S_x$ form a stratification of $K$ with connected strata and frontier order $\leq$. $\Psi$ induces a functor $\Psi:\operatorname{Ex}(\mathcal S)\to\mathcal C^\circ$, and $\Psi:\pi_1(S_x,\kappa)\to\operatorname{Aut}(x)$ is surjective.
+2. Let $\kappa\in S_x$ and $x<y$. There is a homotopy equivalence of $F_\kappa(S_y)$ with the graph $G_{xy}$ with the vertex set $\operatorname{Hom}(x,y)$ and an edge from $f$ to $b\circ f$ for every $f$ and every nonidentity $b\in\operatorname{Aut}(y)$. Under it, the component of $\eta$ corresponds to the orbit of $\Psi(\kappa\subseteq\kappa\cup\eta)$ under $\operatorname{Aut}(y)$, and the value of $\Psi$ on a path is the product of the elements $b$, or their inverses, of the edges it runs through.
+3. $\mathcal S$ has the local homotopy transport property.
 :::
 
-<!-- rewrite3 TODO (realization): construct the realization with nontrivial automorphism groups, by induction from the maximal objects downwards, attaching to each stratum a bundle of its normal links over a wedge of circles; axiom 4 should be exactly what makes the monodromy of the constructed bundle equal to Aut(x). Decide whether further axioms are needed. -->
+**Proof.**
+We use two standard facts on finite posets and finite categories without nonidentity endomorphisms. If $\phi:A\to A$ is order-preserving with $\phi(a)\leq a$ for all $a$ and $\phi^2=\phi$, then $\phi:A\to\phi(A)$ is a homotopy equivalence; and a functor with a left or right adjoint induces a homotopy equivalence of nerves. The poset of simplices of the nerve of such a category, that is, of sequences as in the definition of $Q$, has the nerve as its realization.
+
+*Reduction to $E$.* Let $\kappa=(e^0<\cdots<e^r)\in S_x$, $c=c(\kappa)$ and $x<y$. Let $A$ be the poset of all $e\in Q$ with $e>e^r$ whose last object ends in $y$. Sending $\eta\in F_\kappa(S_y)$ to the top element of $\kappa\cup\eta$ defines an order-preserving map $F_\kappa(S_y)\to A$. The preimage of $\{e'\in A\mid e'\leq e\}$ is contractible, by $\eta\subseteq\eta\cup\{e\}\supseteq\{e\}$. So the map is a homotopy equivalence by Quillen's fiber lemma. In a sequence $e\in A$, the objects ending in $y$ form a final segment, because the last object is nondecreasing along morphisms of $E$. Omitting from $e$ all objects that belong neither to $e^r$ nor to this segment is a map $\phi$ as above. Its image is the poset of nonempty sequences $c\to d_0\to\cdots\to d_k$ with all $d_i$ ending in $y$, that is, the poset of simplices of the nerve of the category $c/E_y$, whose objects are the morphisms $c\to d$ with $d$ ending in $y$. So
+$$
+F_\kappa(S_y)\;\simeq\;c(\kappa)/E_y .
+$$
+If $\kappa\subseteq\kappa'$ in $S_x$, the restriction map $F_{\kappa'}(S_y)\to F_\kappa(S_y)$ corresponds, up to a homotopy given by omitting objects, to the functor $c(\kappa')/E_y\to c(\kappa)/E_y$ given by composition with $c(\kappa)\to c(\kappa')$. In the same way, without $\kappa$, $S_x\simeq E_x$, the full subcategory of $E$ on the chains ending in $x$.
+
+*Reduction to graphs.* Let $\theta:c\to d$ be an object of $c/E_y$. The positions of $d$ with object $y$ form a final segment, of one or two elements. Together with $\theta(c)$ they define a face $d'$ of $d$, and $c\to d'$ is an object of $c/E_y$. Every morphism to $c\to d$ from an object $c\to d''$ in which $d''$ consists of $c$ and positions with object $y$ factors uniquely through $d'$. So these objects form a full subcategory whose inclusion has a right adjoint, and it is homotopy equivalent to $c/E_y$. Its objects are
+$$
+c\xrightarrow{f}y\qquad\text{and}\qquad c\xrightarrow{f}y\xrightarrow{b}y,
+$$
+that is, $f\in\operatorname{Hom}(x,y)$, and pairs $(f,b)$ with $b\neq\operatorname{id}$ in $\operatorname{Aut}(y)$. The nonidentity morphisms are $f\to(f,b)$ and $b\circ f\to(f,b)$. So this is the category of vertices and edges of the graph $G_{xy}$, and its nerve is the subdivided graph. The functor to $\operatorname{Aut}(y)$ takes the value $b$ on $f\to(f,b)$ and the identity on $b\circ f\to(f,b)$, so it takes the value $b$ on the edge from $f$ to $b\circ f$. This proves (2). In the same way, $E_x$ is homotopy equivalent to the category with the objects $(x)$ and $x\xrightarrow{a}x$, $a\neq\operatorname{id}$, that is, to a graph with one vertex and one loop for every nonidentity $a\in\operatorname{Aut}(x)$, on which $\Psi$ takes the value $a$.
+
+\(1) The map $t$ is order-preserving by the functor $\Psi$. It is open: if $x=t(\kappa)<y$, append a morphism $x\to y$ to $c(\kappa)$ to get a chain $d$, append $d$ to $e^r$, and add the result to $\kappa$. So the $S_x$ form a stratification with the frontier order $\leq$, by the proposition on stratifications as labellings. They are connected, and $\pi_1(S_x)\to\operatorname{Aut}(x)$ is surjective, by the description of $E_x$. $\Psi$ inverts the inclusions inside strata, since endomorphisms in $\mathcal C^\circ$ are invertible, so it is defined on $\operatorname{Ex}(\mathcal S)$.
+
+\(3) Let $\kappa\subseteq\kappa'$ in $S_x$. The last position of $c(\kappa)$ goes to a position of $c(\kappa')$ with object $x$, and $\Psi(\kappa\subseteq\kappa')=a\in\operatorname{Aut}(x)$ is the composite after it. Under the equivalences above, the functor $c(\kappa')/E_y\to c(\kappa)/E_y$ becomes $f\mapsto f\circ a$, $(f,b)\mapsto(f\circ a,b)$, an automorphism of the graph $G_{xy}$. So transport maps are homotopy equivalences. $\square$
+
+**Proof of the theorem.**
+The functor $\Psi:\operatorname{Ex}(\mathcal S)\to\mathcal C^\circ$ is bijective on isomorphism classes of objects, by (1) of the lemma. We show that for $\kappa\in S_x$ and $\lambda\in S_y$ it induces a bijection
+$$
+\operatorname{Hom}_{\mathcal I}(\kappa,\lambda)\cong\operatorname{Hom}(x,y),
+$$
+by induction from the maximal objects $x$. Let this hold for all simplices in strata above $S_x$; in particular $\Gamma_\lambda\cong\operatorname{Aut}(y)$ for $y>x$, so that $K_\lambda$ is the kernel of $\Psi$ on $\pi_1(S_y,\lambda)$.
+
+Let $y>x$. For $k\in K_\lambda$ we have $\Psi(k\circ f)=\Psi(f)$, so $\Psi$ is defined on $\operatorname{Hom}_{\mathcal I}(\kappa,\lambda)$. By (2) of the lemma, the components $X$ of $F_\kappa(S_y)$ correspond to the orbits of $\operatorname{Aut}(y)$ on $\operatorname{Hom}(x,y)$, and $f\mapsto\Psi(f)$ sends the morphisms with local incidence $X$ to the corresponding orbit. This map is equivariant for $\Gamma_\lambda\cong\operatorname{Aut}(y)$. Both sides are transitive, so it is surjective, and it is injective if the stabilizer of $f$ contains that of $\Psi(f)$. Since $\lambda$ may be replaced by any simplex of $S_y$, we may assume that $\lambda=\kappa\cup\eta$ and $f=\langle(\kappa,\lambda)\rangle$, where $\eta\in X$ is such that $c(\lambda)$ extends $c(\kappa)$ by the single morphism $\Psi(f):x\to y$; it corresponds to the vertex $\Psi(f)$ of $G_{xy}$. If $b\circ\Psi(f)=\Psi(f)$ with $b\neq\operatorname{id}$, there is a loop at the vertex $\Psi(f)$ of $G_{xy}$, the edge $(\Psi(f),b)$. So $b$ is the value of $\Psi$ on a loop in $X$, and such loops fix $f$ by the lemma on incidence moves.
+
+Let $y=x$. By what was just proved, a loop $n\in\pi_1(S_x,\kappa)$ is invisible if and only if $g\circ\Psi(n)=g$ for all $g\in\operatorname{Hom}(x,y)$ with $y>x$ proper. By axiom 4 this means $\Psi(n)=\operatorname{id}$. So $K_\kappa$ is the kernel of the surjection $\pi_1(S_x,\kappa)\to\operatorname{Aut}(x)$, and $\Gamma_\kappa\cong\operatorname{Aut}(x)$.
+
+Hence $\Psi$ induces an equivalence $\mathcal I(\mathcal S)\simeq\mathcal C^\circ$, and adjoining $\varnothing$ and $\mathbb U$ gives $\widehat{\mathcal I}(\mathcal S)\simeq\mathcal C$. $\square$
+
+Axiom 4 is used exactly once, to see that no automorphism is lost. The Möbius band is the simplest instance with a nontrivial automorphism: one circle, with the two sides of the core exchanged.
+
+For a finite bounded poset the order complex itself suffices, without subdivision.
+
+::: {.proposition name="Order complexes"}
+Let $\mathcal P$ be a finite bounded poset and $K$ the order complex of its proper part, stratified by the maximum of each chain. Then $K$ has the local homotopy transport property, and $\widehat{\mathcal I}(\mathcal S)$ is equivalent to $\mathcal P$.
+:::
+
+**Proof.**
+The map $c\mapsto\max c$ is order-preserving, and open, since a chain with maximum $x$ can be extended by any $y>x$. If $c$ has maximum $x<y$, the simplices containing $c$ with maximum $y$ have the least element $c\cup\{y\}$. So all fibres are contractible, and every $\Lambda_c(S_y)$ is a point. The stratum of $x$ has the least element $\{x\}$, so it is connected. By the proposition on when the incidence category is a poset, a skeleton of $\mathcal I(\mathcal S)$ is the proper part of $\mathcal P$. $\square$
+
+Hence every finite abstract polytope is the bounded incidence category of a stratified complex, namely of its own order complex, the barycentric subdivision of the polytope, stratified by the maximal face of each chain. So the geometry of an incidence structure, its order complex, has that incidence structure again.
 
 ## Comparison with abstract polytopes
 
@@ -843,12 +1112,14 @@ Acyclic categories as generalized posets are studied in [Kozlov, *Combinatorial 
 
 # Decorated Incidence Category
 
-<!-- paperB TODO (stage 8, not yet written; see notes/plan.md, B1): branch homology as a functor on morphisms (under the local homology transport property); decorated incidence set and I^H = Ex / ker Phi^H with comparison functor to I; cellular axiom (every branch a homology ball or sphere), reducing the decoration to type, dimension and a ±1 orientation character, with finite Gamma; examples (interior vs boundary point, pinched ball, twisted normal circle, Möbius); abstract decorated axioms and the updated realization conjecture; rank and diamond from branch dimensions; remark excluding higher monodromy (CP^1 in CP^2 vs S^2 x D^2) and on coefficients. -->
+<!-- paperB TODO (stage 8, not yet written; see notes/plan.md, B1): branch homology as a functor on morphisms (under the local homology transport property); decorated category I^H, defined by the same recursion as I but keeping the loops that act on branch homology, with comparison functor to I; cellular axiom (every branch a homology ball or sphere), reducing the decoration to type, dimension and a ±1 orientation character, with finite Gamma; examples (interior vs boundary point, pinched ball, twisted normal circle, Möbius); abstract decorated axioms and the updated realization conjecture; rank and diamond from branch dimensions; remark excluding higher monodromy (CP^1 in CP^2 vs S^2 x D^2) and on coefficients. -->
 
 This section is not yet written. It will refine the incidence category by the homology of the local incidences, which distinguishes, for example, a marked interior point of a disk from a boundary point, and records the orientation of normal directions.
 
 # Further Directions
 
-**Comparison with topology.** The local incidences have a topological meaning: by [A] (*the proposition that local homotopy links are fibres*), $\Lambda_\sigma(T)$ is the set of path components of the local homotopy link of $T$ at a point of $\operatorname{int}\sigma$, that is, of the germs of exit paths from that point into $T$ up to homotopy. If the realization of a stratified complex is moreover conically stratified, it carries the topological exit-path category of Lurie [*Higher Algebra*, A.5]. In that case we expect the exit-path category of Section 3 to be equivalent to its homotopy category, and the incidence category to be the quotient that keeps only the monodromy on local incidences.
+**Comparison with topology.** The local incidences have a topological meaning: by [A] (*the proposition that local homotopy links are fibres*), $\Lambda_\sigma(T)$ is the set of path components of the local homotopy link of $T$ at a point of $\operatorname{int}\sigma$, that is, of the germs of exit paths from that point into $T$ up to homotopy. If the realization of a stratified complex is moreover conically stratified, it carries the topological exit-path category of Lurie [*Higher Algebra*, A.5]. In that case we expect the exit-path category of Section 3 to be equivalent to its homotopy category, and the incidence category to be its quotient by the loops that have no effect on incidences.
 
-**Realization.** The conjecture that every finite abstract incidence category is realized by a stratified complex is open when automorphism groups are nontrivial.
+**Realization.** The theorem on realization concerns finite abstract incidence categories. For infinite ones, the construction gives a complex that need not be locally finite, since infinitely many objects may lie below a given one, and we do not know which of them are realized by locally finite complexes. It would also be interesting to realize a given abstract incidence category by a manifold, or by a complex with prescribed local incidences.
+
+**Monodromy groups.** The loop condition is checked in finite groups, but we have no good bound for their order in terms of $K$. We also do not know whether homology transport implies the loop condition in dimension $3$; the example given above has dimension $4$.

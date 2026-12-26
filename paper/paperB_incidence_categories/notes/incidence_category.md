@@ -21,7 +21,9 @@ This note answers three questions of yw about Section 4 of Paper B.
 
 **Recommendation.** Assume homology transport and the loop condition, and define the incidence category as $\mathcal I^{\mathrm r}$ (Section 18).
 
-The proofs are given here, except for the last step of Theorem 13, on subdivision. Open points are collected in Section 21.
+**Status.** Paper B, Sections 4 and 5, is now written on this basis. There $K_S$ is defined directly in $\operatorname{Ex}$, which needs only branch transport; the loop condition enters when morphisms are compared with links. The last step of Theorem 13, on subdivision, is also proved there.
+
+The proofs are given here, except for that step. Open points are collected in Section 21.
 
 *Setting.* $\mathcal S$ is a stratification of $K$ with connected strata and at least local branch transport, $P$ is the poset of proper simplices, and notation is that of Paper B. "Neighbours" are comparable elements of a poset.
 
@@ -173,7 +175,7 @@ This is a finite set with an action of $\Gamma_T$, and it is a functor on $P_{\l
 
 Then $\pi_1(S,\sigma)$ acts on the finite set $\coprod_{T>S}H_T(\sigma)$. Let $K_S$ be the kernel and $\Gamma_S$ the image. For maximal $S$ this gives $\Gamma_S=1$.
 
-Incidence transport follows from local homotopy transport, since then $X'\to X$ is a homotopy equivalence. Its relation to homology transport is the subject of Sections 13–16. Without it the number of morphisms from $S$ to $T$ would not be constant along $S$.
+Incidence transport follows from local homotopy transport, since then $X'\to X$ is a homotopy equivalence. Its relation to homology transport is the subject of Sections 13–16. Without it the size of $H_T(\rho)$ would not be constant along $S$.
 
 **Theorem 8.** Assume incidence transport. On $\operatorname{Ex}(\mathcal S)$, let $f\sim kf$ for $f:\sigma\to\tau$ and $k\in K_{\mathcal S(\tau)}$. This is a congruence. The quotient $\mathcal I^{\mathrm r}(\mathcal S)$ has finite Hom-sets, namely $\operatorname{Aut}(\sigma)=\Gamma_{\mathcal S(\sigma)}$ and
 $$
