@@ -1,5 +1,7 @@
 # Plan for rewrite_master.md
 
+Paper B now has its own plan, `../paperB_incidence_categories/notes/plan.md` (extracted 2026-12-26). This file is kept as the historical log.
+
 Source: copy of `rewrite_simplicial.md`. Background notes: `../notes/simplicial_vs_conical.md`, `../notes/terminology_map.md`.
 
 ## Ground rules (from yw)

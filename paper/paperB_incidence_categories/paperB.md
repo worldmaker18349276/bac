@@ -820,7 +820,7 @@ Acyclic categories as generalized posets are studied in [Kozlov, *Combinatorial 
 
 # Decorated Incidence Category
 
-<!-- paperB TODO (stage 8, not yet written; see plan.md "Split plan" and "Stage 8"): branch homology as a functor on morphisms (under the local homology transport property); decorated incidence set and I^H = Ex / ker Phi^H with comparison functor to I; cellular axiom (every branch a homology ball or sphere), reducing the decoration to type, dimension and a ±1 orientation character, with finite Gamma; examples (interior vs boundary point, pinched ball, twisted normal circle, Möbius); abstract decorated axioms and the updated realization conjecture; rank and diamond from branch dimensions; remark excluding higher monodromy (CP^1 in CP^2 vs S^2 x D^2) and on coefficients. -->
+<!-- paperB TODO (stage 8, not yet written; see notes/plan.md, B1): branch homology as a functor on morphisms (under the local homology transport property); decorated incidence set and I^H = Ex / ker Phi^H with comparison functor to I; cellular axiom (every branch a homology ball or sphere), reducing the decoration to type, dimension and a ±1 orientation character, with finite Gamma; examples (interior vs boundary point, pinched ball, twisted normal circle, Möbius); abstract decorated axioms and the updated realization conjecture; rank and diamond from branch dimensions; remark excluding higher monodromy (CP^1 in CP^2 vs S^2 x D^2) and on coefficients. -->
 
 This section is not yet written. It will refine the incidence category by the homology of the local incidences, which distinguishes, for example, a marked interior point of a disk from a boundary point, and records the orientation of normal directions.
 
