@@ -95,12 +95,11 @@ The proof of antisymmetry uses local finiteness only to exclude infinite strictl
 :::
 
 ::: {#cor:lc .corollary name="Strata are locally closed"}
-<!-- uses: prop:partial-order -->
 Every stratum $S\in\mathcal S^+$ is locally closed in the poset topology of $K$, that is, $\overline S\setminus S$ is closed.
 :::
 
 **Proof.**
-By the frontier condition, $\overline S\setminus S$ is the union of the strata $R<S$ in $\mathcal S^+$, and by antisymmetry each $\overline R$ is disjoint from $S$. So $\overline S\setminus S=\bigcup_{R<S}\overline R$ is a union of down-sets, hence closed. $\square$
+By the frontier condition, $\overline S\setminus S$ is the union of the strata $R<S$ in $\mathcal S^+$, and by antisymmetry (Proposition \ref{prop:partial-order}) each $\overline R$ is disjoint from $S$. So $\overline S\setminus S=\bigcup_{R<S}\overline R$ is a union of down-sets, hence closed. $\square$
 
 ## Stratifications as labellings
 
@@ -143,7 +142,7 @@ $$
 that is, every label above $f(\sigma)$ is attained on a coface of $\sigma$. In the poset topologies, labellings are exactly the continuous maps, and open labellings are the continuous maps that are open onto their image. (Openness into $P$ itself would also require the image to be an up-set of $P$, which is not needed.)
 
 ::: {#prop:labellings .proposition name="Stratifications as labellings"}
-<!-- uses: def:labelled-complex, lem:monotone, def:open-labelling -->
+<!-- uses: def:labelled-complex, def:open-labelling -->
 If $f:K\setminus\{\varnothing\}\to P$ is an open labelling, then $\mathcal S_f$ is a combinatorial stratification, and $f$ induces an isomorphism of posets from $(\mathcal S_f,\leq)$, with the frontier order, onto the image $f(K\setminus\{\varnothing\})$. Every combinatorial stratification $\mathcal S$ arises in this way, from the label map $\sigma\mapsto\mathcal S(\sigma)$.
 :::
 
@@ -254,7 +253,6 @@ $$
 $$
 
 ::: {#prop:closure .proposition name="Closure and connectedness in the realization"}
-<!-- uses: lem:pathconn -->
 Let $A\subseteq K$.
 
 1. The topological closure of $|A|^\circ$ in $|K|$ is $|\overline A|^\circ$, where $\overline A$ is the closure in the poset topology.
@@ -310,8 +308,8 @@ the fundamental groupoid of the realization of $\operatorname{sd}A$, restricted 
 Paths in $A$ are the edge paths in $\operatorname{sd}A$, possibly with stationary edges. Duplication removal is the removal of a stationary edge, and face insertion replaces an edge $(\sigma_i,\sigma_{i+1})$ by two edges $(\sigma_i,\sigma'),(\sigma',\sigma_{i+1})$ with $\{\sigma_i,\sigma',\sigma_{i+1}\}$ a simplex of $\operatorname{sd}A$. These are exactly the generating relations of the edge-path groupoid of a simplicial complex, which is isomorphic to the fundamental groupoid of its realization on the vertices [@spanier1966, §3.6]. $\square$
 
 ::: {#prop:retract .proposition name="Locally closed sets in the realization"}
-<!-- uses: cor:lc, def:sd -->
-If $A\subseteq K$ is locally closed, then $|\operatorname{sd}A|$ is a deformation retract of $|A|^\circ$, fixing $|\operatorname{sd}A|$ pointwise. Hence $\Pi(A)$ is isomorphic to the fundamental groupoid of $|A|^\circ$ restricted to the barycenters of the simplices of $A$; this applies to every proper stratum. If $A'\subseteq A$ is also locally closed, then $|\operatorname{sd}A'|\subseteq|\operatorname{sd}A|$ is a homotopy equivalence if and only if $|A'|^\circ\subseteq|A|^\circ$ is.
+<!-- uses: def:sd -->
+If $A\subseteq K$ is locally closed, then $|\operatorname{sd}A|$ is a deformation retract of $|A|^\circ$, fixing $|\operatorname{sd}A|$ pointwise. Hence $\Pi(A)$ is isomorphic to the fundamental groupoid of $|A|^\circ$ restricted to the barycenters of the simplices of $A$; this applies to every proper stratum, which is locally closed by Corollary \ref{cor:lc}. If $A'\subseteq A$ is also locally closed, then $|\operatorname{sd}A'|\subseteq|\operatorname{sd}A|$ is a homotopy equivalence if and only if $|A'|^\circ\subseteq|A|^\circ$ is.
 :::
 
 **Proof.**
@@ -392,7 +390,7 @@ $$
 :::
 
 ::: {#cor:tangential .corollary name="The tangential link stays in the stratum"}
-<!-- uses: def:tangential, lem:monotone -->
+<!-- uses: def:tangential -->
 Let $\sigma\in K$ and $S=\mathcal S^+(\sigma)$. Then
 $$
 \operatorname{lk}^{\parallel}(\sigma)=\{\tau\in\operatorname{lk}_K(\sigma)\mid \mathcal S^+(\sigma\cup\tau)=S\}.
@@ -420,7 +418,7 @@ $$
 The map $\tau\mapsto\sigma\cup\tau$ is an isomorphism of posets from the proper simplices of $\operatorname{lk}_K(\sigma)$ onto the proper cofaces $U_\sigma\setminus\{\sigma\}$ of $\sigma$, and under it $\mathcal S_\sigma$ is the restriction of $\mathcal S$ to $U_\sigma\setminus\{\sigma\}$. The empty simplex of the link, which would correspond to $\sigma$ itself, is not labelled. The tangential part is mapped to the stratum of $\sigma$: for proper $\sigma$, Corollary \ref{cor:tangential} gives $\mathcal S_\sigma^{-1}(\mathcal S(\sigma))=\operatorname{lk}^{\parallel}(\sigma)\setminus\{\varnothing\}$, and every other proper simplex of the link is mapped to a stratum strictly above $\mathcal S(\sigma)$. For $\sigma=\varnothing$, the labelled link is the stratification itself, $\mathcal S_\varnothing=\mathcal S$. As with $\mathcal S$, we use $\mathcal S_\sigma$ both for the label function and for the link labelled by it.
 
 ::: {#lem:labels .lemma name="Labels in the link"}
-<!-- uses: def:labelled-link, lem:monotone -->
+<!-- uses: def:labelled-link -->
 Let $\sigma\in K$.
 
 1. $\mathcal S_\sigma$ is monotone: $\rho\subseteq\tau$ implies $\mathcal S_\sigma(\rho)\leq \mathcal S_\sigma(\tau)$.
@@ -432,7 +430,6 @@ Let $\sigma\in K$.
 (1) $\rho\subseteq\tau$ gives $\sigma\cup\rho\subseteq\sigma\cup\tau$, and Lemma \ref{lem:monotone} applies. (2) follows from $\sigma\subseteq\sigma\cup\tau$. (3) Since $\mathcal S(\sigma\cup\tau)\leq T$, the frontier condition gives $\sigma\cup\tau\in\overline T$, so $\sigma\cup\tau\subseteq\eta$ for some $\eta\in T$; put $\rho=\eta\setminus\sigma$. $\square$
 
 ::: {#cor:link-strat .corollary name="Labelled links are stratifications"}
-<!-- uses: lem:labels, prop:labellings -->
 For every $\sigma\in K$, the nonempty fibres of $\mathcal S_\sigma$ form a combinatorial stratification of $\operatorname{lk}_K(\sigma)$, the **link stratification**. Its frontier order is the frontier order of $\mathcal S$ restricted to the labels that occur, which are strata $T\geq \mathcal S(\sigma)$.
 :::
 
@@ -440,7 +437,7 @@ For every $\sigma\in K$, the nonempty fibres of $\mathcal S_\sigma$ form a combi
 By (1) and (3) of Lemma \ref{lem:labels}, $\mathcal S_\sigma$ is an open labelling of the link. Apply Proposition \ref{prop:labellings}. $\square$
 
 ::: {#prop:link-hered .proposition name="Labelled links are hereditary"}
-<!-- uses: prop:composition, def:labelled-link -->
+<!-- uses: def:labelled-link -->
 Let $\sigma\in K$ and $\tau\in\operatorname{lk}_K(\sigma)$. Under the identification
 $\operatorname{lk}_{\operatorname{lk}_K(\sigma)}(\tau)=\operatorname{lk}_K(\sigma\cup\tau)$ of Proposition \ref{prop:composition},
 $$
@@ -475,7 +472,7 @@ The fibre over $\mathcal S^+(\sigma)$ is the tangential link with $\varnothing$ 
 The link partition is a partition into connected pieces with a monotone labelling, but it need not satisfy the frontier condition in $\operatorname{lk}_K(\sigma)$, even when $\mathcal S$ does.
 
 ::: {#ex:frontier-links .example name="A link partition that violates the frontier condition"}
-<!-- uses: def:branches, prop:csr -->
+<!-- uses: def:branches -->
 Let $v$ be a vertex whose link $\operatorname{lk}_K(v)$ is the complex with vertices $a,b,c,d$, edges $ab,ac,bc,ad$, and the triangle $abc$. Label the link by
 $$
 \mathcal S_v(a)=\mathcal S_v(b)=\mathcal S_v(ab)=T,
@@ -484,13 +481,13 @@ $$
 $$
 that is, $va,vb,vab\in T$ and $vc,vd,vac,vbc,vad,vabc\in R$, with $\mathcal S(v)<T<R$. This labelling is monotone. Away from the star of $v$, choose the remaining simplices so that $T$ and $R$ are connected and every simplex of $T$ lies in the closure of $R$; in the star of $v$ this already holds, since $va\subseteq vad$ and $vb,vab\subseteq vabc$. Then $\mathcal S$ can satisfy the frontier condition in $K$. (Near $v$, both $T$ and $R$ have maximal simplices of different dimensions.)
 
-In the link, the fibre over $R$ has two components, $Y_1=\{d,ad\}$ and $Y_2=\{c,ac,bc,abc\}$, and the fibre over $T$ is the single component $X=\{a,b,ab\}$. Now $X\cap\overline{Y_1}=\{a\}\neq\varnothing$, but $b\notin\overline{Y_1}$. So the link partition violates the frontier condition. The coarsest connected refinement $\mathcal S_v^{c}$ splits $X$ into $\{a\}$ and $\{b,ab\}$, according to whether a simplex lies below $Y_1$; the four pieces $\{a\},\{b,ab\},Y_1,Y_2$ form a stratification of the link, with $\{a\}<\{b,ab\}$ although both carry the label $T$.
+In the link, the fibre over $R$ has two components, $Y_1=\{d,ad\}$ and $Y_2=\{c,ac,bc,abc\}$, and the fibre over $T$ is the single component $X=\{a,b,ab\}$. Now $X\cap\overline{Y_1}=\{a\}\neq\varnothing$, but $b\notin\overline{Y_1}$. So the link partition violates the frontier condition. The coarsest connected refinement $\mathcal S_v^{c}$ (Proposition \ref{prop:csr}) splits $X$ into $\{a\}$ and $\{b,ab\}$, according to whether a simplex lies below $Y_1$; the four pieces $\{a\},\{b,ab\},Y_1,Y_2$ form a stratification of the link, with $\{a\}<\{b,ab\}$ although both carry the label $T$.
 
 The fibres themselves always satisfy the frontier condition, since the labelled link is a stratification; here the fibre over $T$ lies in the closure of the fibre over $R$. What fails is the passage from fibres to their components.
 :::
 
 ::: {#def:linkreg .definition name="Link-regularity"}
-<!-- uses: def:branches, prop:csr -->
+<!-- uses: def:branches -->
 A stratification $\mathcal S$ is **link-regular at $\sigma\in K$** if the link partition $\pi_0\mathcal S_\sigma$ satisfies the frontier condition, so that it is a combinatorial stratification of $\operatorname{lk}_K(\sigma)$, and **link-regular** if it is link-regular at every simplex.
 :::
 
@@ -548,7 +545,6 @@ $$
 which for a stratum $X=T$ is the fibre of Definition \ref{def:branches}, and for a collection $\mathcal X$ of such sets put $F_\rho(\mathcal X)=\bigcup_{X\in\mathcal X}F_\rho(X)$; for instance, $F_\rho(\mathcal U)$ is the union of the fibres of the strata in a set $\mathcal U$.
 
 ::: {#def:restriction-over .definition name="Restriction over a set of branches"}
-<!-- uses: lem:restriction -->
 Let $\sigma\subseteq\sigma'$ be simplices of $K$, and let $\mathcal W$ be a set of branches at $\sigma$ of strata above $\mathcal S^+(\sigma')$, regarded as subsets of $K$. The **restriction over $\mathcal W$** is the map
 $$
 r^{\mathcal W}_{\sigma'\sigma}:F_{\sigma'}(\mathcal W)\longrightarrow F_\sigma(\mathcal W),\qquad \tau\longmapsto(\sigma'\setminus\sigma)\cup\tau .
@@ -562,7 +558,6 @@ $$
 the union of the branches in $\mathcal W$. Note that $F_\sigma(\mathcal W)$ is a subposet of $\operatorname{lk}_K(\sigma)$, whereas $\mathcal W$ itself is a set of such subposets.
 
 ::: {#lem:restriction-over .lemma name="Restriction over a set of branches"}
-<!-- uses: def:restriction-over, lem:restriction -->
 Let $\sigma\subseteq\sigma'$ and $\mathcal W$ be as in Definition \ref{def:restriction-over}, and let $r_{\sigma'\sigma}$ act on the simplices of all fibres $F_{\sigma'}(T)$ with $T>\mathcal S^+(\sigma')$.
 
 1. $F_{\sigma'}(\mathcal W)=\bigcup_{Y\in\mathcal W}r_{\sigma'\sigma}^{-1}(Y)=r_{\sigma'\sigma}^{-1}\bigl(F_\sigma(\mathcal W)\bigr)$, and it is the union of the branches at $\sigma'$ whose image lies in a branch of $\mathcal W$. In particular, $r^{\mathcal W}_{\sigma'\sigma}$ is well defined.
@@ -639,8 +634,8 @@ Now remove from the ball an open tunnel whose closure meets the boundary sphere 
 :::
 
 ::: {#rem:monodromy .remark name="Transport along a stratum and monodromy"}
-<!-- uses: def:levels, lem:pathconn -->
-If $S$ has the local branch transport property, then any two simplices $\sigma,\sigma'$ in the same component of $S$ are joined by a path in $S$, and composing transport maps and their inverses along the path gives a bijection $\pi_0F_\sigma(T)\cong\pi_0F_{\sigma'}(T)$ for every $T>S$; under the local homology transport property, also an isomorphism $H_*(F_\sigma(T))\cong H_*(F_{\sigma'}(T))$. The bijection may depend on the path: transporting around a loop in $S$ can permute the branches. This permutation is the **monodromy** of the branches; it is allowed, not excluded. Monodromy over loops in a lower fibre is also what separates the local homology transport property from its weak version (Example \ref{ex:monodromy}).
+<!-- uses: def:levels -->
+If $S$ has the local branch transport property, then any two simplices $\sigma,\sigma'$ in the same component of $S$ are joined by a path in $S$ (Lemma \ref{lem:pathconn}), and composing transport maps and their inverses along the path gives a bijection $\pi_0F_\sigma(T)\cong\pi_0F_{\sigma'}(T)$ for every $T>S$; under the local homology transport property, also an isomorphism $H_*(F_\sigma(T))\cong H_*(F_{\sigma'}(T))$. The bijection may depend on the path: transporting around a loop in $S$ can permute the branches. This permutation is the **monodromy** of the branches; it is allowed, not excluded. Monodromy over loops in a lower fibre is also what separates the local homology transport property from its weak version (Example \ref{ex:monodromy}).
 :::
 
 In Example \ref{ex:frontier-links}, the local frontier property fails along $va\subseteq vab$ in $T$: $F_{vab}(R)=\{c\}$ is a point, while $F_{va}(R)=\{c,bc,d\}$ has two components.
@@ -648,7 +643,7 @@ In Example \ref{ex:frontier-links}, the local frontier property fails along $va\
 This failure is what breaks the frontier condition in the link of $v$ in that example. In general, if a branch $Y$ at $\sigma$ meets the star of one simplex $\xi$ of a link piece $X$ but not of another, then along a path in $X$ some restriction map misses the component containing $Y$. So surjectivity on components alone forces link-regularity:
 
 ::: {#thm:linkreg .theorem name="The local frontier property implies link-regularity"}
-<!-- uses: lem:restriction, def:linkreg, lem:pathconn, def:levels -->
+<!-- uses: def:linkreg, def:levels -->
 Suppose $\mathcal S$ has the weak local frontier property, that is, every transport map is surjective on components. Then $\mathcal S$ is link-regular at every simplex.
 :::
 
@@ -665,7 +660,7 @@ $$
 $$
 so the two restriction maps have the same image, and $I(\xi')=I(\xi)$.
 
-Since $X$ is connected, it is path-connected, and consecutive simplices of a path are comparable. Hence $I$ is constant on $X$. As $Y\in I(\xi_0)$, we get $Y\in I(\xi)$ for every $\xi\in X$, which is the claim.
+Since $X$ is connected, it is path-connected by Lemma \ref{lem:pathconn}, and consecutive simplices of a path are comparable. Hence $I$ is constant on $X$. As $Y\in I(\xi_0)$, we get $Y\in I(\xi)$ for every $\xi\in X$, which is the claim.
 
 The link partition consists of connected pieces, so it is a combinatorial stratification of $\operatorname{lk}_K(\sigma)$. $\square$
 
@@ -674,7 +669,7 @@ Taking $\sigma=\varnothing$: under the local frontier property, the partition $\
 So under the local frontier property, every link carries the combinatorial stratification $\pi_0\mathcal S_\sigma$, and one can ask whether it again has the local $\mathcal E$-transport property. A pair of simplices $\xi\subseteq\xi'$ in a link piece corresponds to the pair $\sigma\cup\xi\subseteq\sigma\cup\xi'$ in a stratum of $\mathcal S$, and the branches of the link at $\xi$ are branches of $\mathcal S$ at $\sigma\cup\xi$. So every restriction in the link is a restriction of $\mathcal S$, and the property passes to links:
 
 ::: {#thm:hereditary .theorem name="Transport is hereditary"}
-<!-- uses: thm:linkreg, prop:link-hered, prop:composition, lem:restriction-over, def:transport -->
+<!-- uses: def:transport -->
 Let $\mathcal E$ be a transport class. If $\mathcal S$ has the local $\mathcal E$-transport property, then for every $\sigma\in K$, the link stratification $\pi_0\mathcal S_\sigma$ has the local $\mathcal E$-transport property.
 :::
 
@@ -720,7 +715,7 @@ Consequently, the local theory applies recursively: the link of every simplex ca
 The local property asks for a condition on every set of branches, which is many more maps to check than the weak property, one per stratum. In practice this is rarely needed. At the frontier and branch levels, and at the homotopy level, the branches of different strata can be added one stratum at a time, and the weak property controls each step. At the homology level the gluing can carry homology across strata, but a chain of comparable simplices meets at most one branch of each stratum, and never two incomparable strata, so it suffices to test unions of whole strata that form a chain:
 
 ::: {#prop:reduction .proposition name="Reduction to whole strata"}
-<!-- uses: lem:restriction-over, thm:linkreg, lem:restriction, def:levels -->
+<!-- uses: def:levels -->
 Let $\mathcal S$ be a combinatorial stratification.
 
 1. At the frontier, branch and homotopy levels, $\mathcal S$ has the local $\mathcal E$-transport property if and only if it has the weak one.
@@ -728,7 +723,7 @@ Let $\mathcal S$ be a combinatorial stratification.
 :::
 
 **Proof.**
-If $\mathcal W$ is the set of all branches of the strata in $\mathcal U$, then $F_\sigma(\mathcal W)=F_\sigma(\mathcal U)$ and $F_{\sigma'}(\mathcal W)=F_{\sigma'}(\mathcal U)$, since restriction preserves labels. This gives "only if" in both parts. For "if", fix $S$, $\sigma\subsetneq\sigma'$ in $S$ with $\alpha=\sigma'\setminus\sigma$, and a set $\mathcal W$ of branches at $\sigma$ of strata above $S$; write $P=F_\sigma(\mathcal W)$, $P'=F_{\sigma'}(\mathcal W)$ and $r=r^{\mathcal W}_{\sigma'\sigma}$. Recall that $P'$ is a union of branches at $\sigma'$, each mapped into a branch in $\mathcal W$.
+If $\mathcal W$ is the set of all branches of the strata in $\mathcal U$, then $F_\sigma(\mathcal W)=F_\sigma(\mathcal U)$ and $F_{\sigma'}(\mathcal W)=F_{\sigma'}(\mathcal U)$, since restriction preserves labels. This gives "only if" in both parts. For "if", fix $S$, $\sigma\subsetneq\sigma'$ in $S$ with $\alpha=\sigma'\setminus\sigma$, and a set $\mathcal W$ of branches at $\sigma$ of strata above $S$; write $P=F_\sigma(\mathcal W)$, $P'=F_{\sigma'}(\mathcal W)$ and $r=r^{\mathcal W}_{\sigma'\sigma}$. By Lemma \ref{lem:restriction-over}(1), $P'$ is a union of branches at $\sigma'$, each mapped into a branch in $\mathcal W$.
 
 *Frontier level.* Every component of $P$ contains a branch $Y\in \mathcal W$, which contains $r(Y')$ for a branch $Y'$ at $\sigma'$ by the weak property, and $Y'\subseteq P'$. So $r$ is surjective on components.
 
@@ -807,7 +802,6 @@ In particular, $\mathcal S(\sigma)\cap\operatorname{st}^\circ(\sigma)$ is the un
 For a labelled complex $L$ and a label $T$, we write $|L|_T$ for the union of the open simplices of $L$ labelled $T$; under a subdivision labelled by carriers, $|L|_T$ is the same subspace of $|L|$. Similarly, $|T|^\circ\subseteq|K|$ is the union of the open simplices of a stratum $T$. The following lemma compares stars of different sizes.
 
 ::: {#lem:small-stars .lemma name="Small stars"}
-<!-- uses: lem:open-star -->
 Let $L$ be a finite labelled complex, $\alpha\in L$ proper, $x\in\operatorname{int}\alpha$, and $L'$ a subdivision of $L$, labelled by carriers, in which $x$ is a vertex. Then for every label $T$ the inclusion $\operatorname{st}^\circ_{L'}(x)\cap|L|_T\subseteq\operatorname{st}^\circ_L(\alpha)\cap|L|_T$ is a homotopy equivalence.
 :::
 
@@ -819,7 +813,6 @@ $$
 in which $V_1\to V_2$ and $W\to W'$ are homotopy equivalences. On homotopy groups at every basepoint, $W\to V_2$ is therefore surjective, since $V_1\to V_2$ is, and injective, since $W\to W'$ is; hence $V_2\to W'$ is a weak equivalence, and a homotopy equivalence, as these are open subsets of polyhedra. $\square$
 
 ::: {#prop:local-links .proposition name="Fibres are local links"}
-<!-- uses: lem:open-star, lem:small-stars, prop:retract, cor:lc -->
 Let $\sigma\in K$ be proper, $S=\mathcal S(\sigma)$ and $T>S$. The **local link** of $T$ at $\sigma$ is $\operatorname{st}^\circ(\sigma)\cap|T|^\circ$.
 
 1. The map $\tau\mapsto\sigma\cup\tau$ is an isomorphism of posets $F_\sigma(T)\cong U_\sigma\cap T$, and $|F_\sigma(T)|$ is homotopy equivalent to the local link, which is homeomorphic to $\operatorname{int}\sigma\times|\operatorname{lk}_K(\sigma)|_T\times(0,1)$.
@@ -863,7 +856,6 @@ The names *homologically* and *homotopically stratified* are justified by compar
 For strata $S<T$, write $X_{ST}=|S|^\circ\cup|T|^\circ\subseteq|K|$. Following Quinn [@quinn1988], the **homotopy link** $\operatorname{holink}(X_{ST},|S|^\circ)$ is the space, with the compact-open topology, of paths $\omega:[0,1]\to X_{ST}$ with $\omega(0)\in|S|^\circ$ and $\omega(t)\in|T|^\circ$ for $t>0$, and the **evaluation** $\omega\mapsto\omega(0)$ maps it to $|S|^\circ$. Its fibre over $x$ is the **local homotopy link** $\operatorname{holink}_x(S,T)$. Its path components are the germs of exit paths from $x$ into $T$, up to homotopy through such paths, which are the morphisms from $x$ into $T$ in the exit-path category of Treumann and Woolf [@treumann2009; @woolf2009].
 
 ::: {#prop:holink .proposition name="Local homotopy links are fibres"}
-<!-- uses: lem:open-star, prop:local-links -->
 Let $\sigma\in K$ be proper, $S=\mathcal S(\sigma)$, $T>S$ and $x\in\operatorname{int}\sigma$. Then $\operatorname{holink}_x(S,T)$ is homotopy equivalent to $|F_\sigma(T)|$. In particular, the path components of $\operatorname{holink}_x(S,T)$ correspond to the branches of $T$ at $\sigma$.
 :::
 
@@ -885,7 +877,6 @@ is a homotopy in $P$ from $c$ to $j(e(c))$; it is continuous at $t=0$, since the
 The same proof applies to paths that leave $|S|^\circ$ into the union $|\mathcal U|^\circ$ of a set $\mathcal U$ of strata above $S$, and gives $|F_\sigma(\mathcal U)|$ when the simplices of $U_\sigma$ in these strata form a locally closed set, as for an up-set $\mathcal U$.
 
 ::: {#cor:quinn .corollary name="Quinn's fibration condition"}
-<!-- uses: prop:holink -->
 Let $S<T$ be strata, with $|S|^\circ$ connected. If the evaluation $\operatorname{holink}(X_{ST},|S|^\circ)\to|S|^\circ$ is a fibration, then $|F_\sigma(T)|\simeq|F_{\sigma'}(T)|$ for all $\sigma,\sigma'\in S$.
 :::
 
@@ -900,7 +891,6 @@ N=\{p\in X_{ST}\mid c_C\neq\varnothing,\ \max c_C\in S,\ s(p)<1\}.
 $$
 
 ::: {#prop:tame .proposition name="Tameness and the neighborhood projection"}
-<!-- uses: prop:local-links, prop:holink, prop:retract -->
 Let $S<T$ be strata.
 
 1. $N$ is an open neighborhood of $|S|^\circ$ in $X_{ST}$, and $h_t(p)=(1-(1-t)s)\,\pi(p)+(1-t)s\,q(p)$, that is, $s\mapsto(1-t)s$ with $\pi$ and $q$ fixed, is a deformation of $N$ into $|S|^\circ$ that fixes $|S|^\circ$ and keeps $N\setminus|S|^\circ$ in $|T|^\circ$ for $t<1$. So $|S|^\circ$ is tame in $X_{ST}$ in the sense of Quinn [@quinn1988].
@@ -933,7 +923,6 @@ $$
 and for $\sigma\subseteq\sigma'$ in $S$ the inclusion $\operatorname{st}^\circ(\sigma')\subseteq\operatorname{st}^\circ(\sigma)$ induces a map $H_*^{S}(X_{S\mathcal U};\sigma')\to H_*^{S}(X_{S\mathcal U};\sigma)$.
 
 ::: {#prop:local-homology .proposition name="Fibres and local homology"}
-<!-- uses: lem:open-star, prop:local-links -->
 Let $\mathcal U$ be a set of strata above $S$ such that, for every $\sigma\in S$, the simplices of $U_\sigma$ in the strata of $\mathcal U$ form a locally closed set. Then $H_*^{S}(X_{S\mathcal U};\sigma)\cong\tilde H_{*-1}(|F_\sigma(\mathcal U)|)$, naturally in $\sigma$: under these isomorphisms, the map induced by $\sigma\subseteq\sigma'$ is induced by $r_{\sigma'\sigma}:F_{\sigma'}(\mathcal U)\to F_\sigma(\mathcal U)$. Here $\tilde H_{-1}(\varnothing)=\mathbb Z$.
 :::
 
@@ -979,7 +968,6 @@ The cost of the tests at $\sigma$ is bounded in terms of the size of $\operatorn
 Splitting a stratum can break the frontier condition, so after each split the partition is repaired by a refinement method. For partitions $\mathcal A$ and $\mathcal B$ write $\mathcal A\wedge \mathcal B$ for their common refinement, whose pieces are the nonempty intersections of a piece of $\mathcal A$ with a piece of $\mathcal B$.
 
 ::: {#def:refinement-methods .definition name="Refinement methods"}
-<!-- uses: prop:csr -->
 A **refinement method** assigns to every partition $\mathcal P$ of $K\setminus\{\varnothing\}$ a combinatorial stratification $\mathcal P^\Psi$ such that
 
 1. (refining) $\mathcal P^\Psi$ refines $\mathcal P$;
@@ -990,7 +978,6 @@ It is **absorbing** if $\bigl(\mathcal A^\Psi\wedge \mathcal B\bigr)^\Psi=(\math
 :::
 
 ::: {#prop:psi .proposition name="Coarsest refinements are refinement methods"}
-<!-- uses: prop:csr, cor:lc -->
 The coarsest stratified refinement $\mathcal P\mapsto\mathcal P^\natural$ and the coarsest refinement with connected strata $\mathcal P\mapsto\mathcal P^{c}$ are absorbing refinement methods.
 :::
 
@@ -1048,13 +1035,13 @@ Conditions on the strata themselves, such as being homology manifolds, are not g
 :::
 
 ::: {#ex:segment-cont .example name="A segment ending inside a disk, continued"}
-<!-- uses: thm:construction, ex:segment -->
-Let $\mathcal P$ consist of $S=\{u,v,e\}$ and the rest $D'$ of the disk. $D'$ is maximal and settled at once. In $S$, the steps $u\subsetneq e$ and $v\subsetneq e$ fail the local branch transport property, so $\overline B(S)=B(S)=\{u,v\}$. Splitting gives the strata $\{u,v\}<\{e\}<D'$, which form a stratification; both new strata are settled, since neither contains two comparable simplices. Taking components gives the expected stratification $\{u\},\{v\},\{e\},D'$. For the local frontier property nothing is split: $\pi_0r_{eu}$ is surjective, and the segment remains a single stratum.
+<!-- uses: thm:construction -->
+In Example \ref{ex:segment}, let $\mathcal P$ consist of $S=\{u,v,e\}$ and the rest $D'$ of the disk. $D'$ is maximal and settled at once. In $S$, the steps $u\subsetneq e$ and $v\subsetneq e$ fail the local branch transport property, so $\overline B(S)=B(S)=\{u,v\}$. Splitting gives the strata $\{u,v\}<\{e\}<D'$, which form a stratification; both new strata are settled, since neither contains two comparable simplices. Taking components gives the expected stratification $\{u\},\{v\},\{e\},D'$. For the local frontier property nothing is split: $\pi_0r_{eu}$ is surjective, and the segment remains a single stratum.
 :::
 
 ::: {#ex:tunnel-cont .example name="The pinched tunnel, continued"}
-<!-- uses: thm:construction, ex:tunnel -->
-For the ball with a pinched tunnel and $\mathcal P=\{S,B\}$, the interior $B$ is settled at once. At the local branch transport level, $B(S)=\varnothing$. At the local homology transport level, the bad simplices are the simplices $\sigma\in S$ for which some step $\sigma\subsetneq\sigma'$ in $S$ changes $H_1$ of the fibre in $B$. This happens exactly at $\sigma=p$, so $\overline B(S)=B(S)=\{p\}$, and the output is $\{p\}<S\setminus\{p\}<B$. The stratum $S\setminus\{p\}$ has two components, the outer sphere and the wall of the tunnel with $p$ removed, and taking components gives the stratification $\{p\}$, punctured outer sphere, punctured tunnel wall, $B$.
+<!-- uses: thm:construction -->
+For the ball with a pinched tunnel of Example \ref{ex:tunnel} and $\mathcal P=\{S,B\}$, the interior $B$ is settled at once. At the local branch transport level, $B(S)=\varnothing$. At the local homology transport level, the bad simplices are the simplices $\sigma\in S$ for which some step $\sigma\subsetneq\sigma'$ in $S$ changes $H_1$ of the fibre in $B$. This happens exactly at $\sigma=p$, so $\overline B(S)=B(S)=\{p\}$, and the output is $\{p\}<S\setminus\{p\}<B$. The stratum $S\setminus\{p\}$ has two components, the outer sphere and the wall of the tunnel with $p$ removed, and taking components gives the stratification $\{p\}$, punctured outer sphere, punctured tunnel wall, $B$.
 :::
 
 ## Complexity of the homology test {#complexity}
@@ -1064,7 +1051,6 @@ By Proposition \ref{prop:reduction}(2), the local homology transport property is
 Let $P$ be a finite poset with an order-preserving label map $\ell:P\to\Lambda$ to a poset $\Lambda$, and $Q\subseteq P$ a subposet. For a chain $\mathcal U$ of $\Lambda$ put $P_{\mathcal U}=\ell^{-1}(\mathcal U)$, $Q_{\mathcal U}=Q\cap P_{\mathcal U}$, and let $C_{\mathcal U}$ be the relative chain complex of $\bigl(\Delta(P_{\mathcal U}),\Delta(Q_{\mathcal U})\bigr)$, with integer coefficients. The label set $\ell(c)$ of a chain $c$ of $P$ is a chain of $\Lambda$. For a chain $L$ of $\Lambda$, let $D_L$ be the complex spanned by the chains $c$ of $P$ with $\ell(c)=L$ that are not chains of $Q$, with the boundary that keeps only the faces with the same label set; that is, $D_L=C_L/\sum_{L'\subsetneq L}C_{L'}$.
 
 ::: {#lem:label-split .lemma name="Splitting by label sets"}
-<!-- uses: prop:reduction -->
 $H_*(C_{\mathcal U})=0$ for every chain $\mathcal U$ of $\Lambda$ if and only if $H_*(D_L)=0$ for every chain $L$ of $\Lambda$. Every chain of $P$ that is not a chain of $Q$ lies in exactly one complex $D_L$.
 :::
 
@@ -1101,7 +1087,7 @@ The shortcut decides about three quarters of the maps, but saves at most $20\%$ 
 The loop chooses which stratum to process next. For an absorbing refinement method, the output does not depend on these choices.
 
 ::: {#thm:canonical .theorem name="The output is canonical"}
-<!-- uses: thm:construction, def:refinement-methods -->
+<!-- uses: def:refinement-methods -->
 If $\Psi$ is absorbing, the output of the algorithm depends only on $K$, $\mathcal P$, $\mathcal E$ and $\Psi$, not on the order in which strata are processed. We call it the **$(\Psi,\mathcal E)$-refinement** $\mathcal P^{\Psi,\mathcal E}$ of $\mathcal P$. If $\mathcal P$ is $\Psi$-stable and already has the local $\mathcal E$-transport property, then $\mathcal P^{\Psi,\mathcal E}=\mathcal P$.
 :::
 
@@ -1117,7 +1103,7 @@ For the last statement, every stratum of $\mathcal P=\mathcal P^\Psi$ is settled
 The splits of bad pairs are forced, in every refinement and not only in those that keep the strata above $S$.
 
 ::: {#prop:bp .proposition name="Bad pairs must be separated"}
-<!-- uses: def:bad, lem:restriction-over -->
+<!-- uses: def:bad -->
 Let $\mathcal S$ be a combinatorial stratification, let $\sigma\subsetneq\sigma'$ lie in a stratum $S$, and let $\mathcal Q$ be a stratification refining $\mathcal S$ with the local $\mathcal E$-transport property in which $\sigma$ and $\sigma'$ lie in the same stratum. Then $\sigma\subsetneq\sigma'$ is not a bad pair of $\mathcal S$.
 :::
 
@@ -1127,12 +1113,10 @@ Let $R$ be the stratum of $\mathcal Q$ containing $\sigma$ and $\sigma'$, and le
 So a failure along $S$ can never be repaired by splitting strata above $S$: every refinement with the property separates the bad pair.
 
 ::: {#rem:weak-homology .remark name="The weak homology level"}
-<!-- uses: prop:bp, prop:reduction -->
 For the weak property, Proposition \ref{prop:bp} still holds at the frontier, branch and homotopy levels, by Proposition \ref{prop:reduction}, but not at the homology level. The weak property of $\mathcal Q$ controls the fibres $F_\sigma(T_i)$ one stratum at a time, while $r_{\sigma'\sigma}$ on $F_\sigma(T)$ also depends on how they are glued. In the proof of Proposition \ref{prop:reduction} this gluing is controlled over the fibre $A$ of a lower stratum by Quillen's Theorem B. At the homology level, by the homology version of Theorem B [@mcduffsegal1976], the projection $p:Z\to A^{\mathrm{op}}$ is still a homology fibration, but the homology of its fibres forms a local system over $A$, and an integral homology isomorphism $A'\to A$ need not induce an isomorphism in homology with twisted coefficients. In the next example $A'$ is a point, $A$ is acyclic with fundamental group of order $120$, and the fibres are five points permuted by the monodromy.
 :::
 
 ::: {#ex:monodromy .example name="An acyclic fibre with monodromy"}
-<!-- uses: prop:bp, rem:weak-homology -->
 Let $X$ be a triangulation of the presentation complex of $\langle s,t\mid s^3=t^5=(st)^2\rangle$, the binary icosahedral group $G$ of order $120$. The relation matrix $\left(\begin{smallmatrix}1&-2\\-3&5\end{smallmatrix}\right)$ of $s^3=(st)^2$, $t^5=s^3$ is unimodular and $\chi(X)=1$, so $X$ is acyclic. The homomorphism $G\to A_5$ sending $s,t$ to elements of orders $3$ and $5$ with product of order $2$ acts transitively on five points and gives a connected five-sheeted covering $f:\tilde X\to X$, with $\pi_1\tilde X$ the binary tetrahedral group, so $H_1(\tilde X)=\mathbb Z/3$ and, as $\chi(\tilde X)=5$, $H_2(\tilde X)=\mathbb Z^4$. Let
 $$
 L=M_f\cup u*\tilde X,
@@ -1159,7 +1143,7 @@ The failure in this example is the permutation of branches around loops of a low
 What Proposition \ref{prop:bp} does not force is the grouping: the algorithm separates the closed bad set from the rest, while a refinement need only separate the bad pairs. With right cancellation, the closed bad set consists of bad simplices only.
 
 ::: {#lem:falls .lemma name="Badness falls"}
-<!-- uses: def:bad, lem:restriction-over, def:levels -->
+<!-- uses: def:bad, def:levels -->
 Suppose that $\mathcal E$ has right cancellation and that its maps are bijective on components. Then $B(S)$ is closed in $S$, that is, every face in $S$ of a bad simplex is bad.
 :::
 
@@ -1169,7 +1153,7 @@ Let $\tau\subsetneq\sigma$ in $S$ with $\tau$ good, let $\sigma'\supsetneq\sigma
 Consequently $\overline B(S)=B(S)$. The last three classes have both properties, so at the branch, homology and homotopy levels the algorithm splits off exactly the bad simplices. Surjections do not cancel in this way, and at the frontier level a good face of a bad simplex can occur: two branches at $\sigma$, of which $\sigma'$ sees only one, may merge at a face $\tau$ of $\sigma$ into a branch seen from $\sigma'$. Such a face goes into the closed bad set, although it is good.
 
 ::: {#lem:rises .lemma name="Badness rises"}
-<!-- uses: prop:bp, lem:restriction-over, def:levels -->
+<!-- uses: def:levels -->
 Suppose that $\mathcal E$ is closed under composition and has left cancellation. Let $\mathcal S$ be a stratification, $S\in\mathcal S$, and let $\mathcal Q$ be a stratification with the local $\mathcal E$-transport property that refines $\mathcal S$. If $\sigma\subsetneq \tau$ lie in one stratum of $\mathcal Q$ and $\sigma$ is bad in $S$, then $\tau$ is bad in $S$.
 :::
 
@@ -1194,12 +1178,11 @@ is a stratification with connected strata and the local frontier property, as on
 :::
 
 ::: {#thm:coarsest .theorem name="Coarsest connected refinements"}
-<!-- uses: thm:construction, prop:psi, lem:falls, lem:rises, prop:csr -->
 Let $\mathcal E$ be the class of the local branch, homology or homotopy transport property, and $\Psi=c$. For every finite $K$, every partition $\mathcal P$ of $K\setminus\{\varnothing\}$ has a coarsest refinement with connected strata and the local $\mathcal E$-transport property, namely $\mathcal P^{c,\mathcal E}$.
 :::
 
 **Proof.**
-By Theorem \ref{thm:construction}, $\mathcal P^{c,\mathcal E}$ is such a refinement. Let $\mathcal Q$ be another one. We show by induction over the passes of the algorithm that $\mathcal Q$ refines every state $\mathcal S$. Initially $\mathcal S=\mathcal P^{c}$, the coarsest stratification with connected strata refining $\mathcal P$, which $\mathcal Q$ refines. A pass that settles a stratum does not change $\mathcal S$. Suppose a pass splits $S$. By Lemma \ref{lem:falls}, $\overline B(S)=B(S)$. Let $R$ be a stratum of $\mathcal Q$ contained in $S$ that meets $B(S)$. For comparable simplices $\rho\subsetneq\rho'$ of $R$, if $\rho'$ is bad then so is $\rho$ by Lemma \ref{lem:falls}, and if $\rho$ is bad then so is $\rho'$ by Lemma \ref{lem:rises}, applied to $\mathcal Q$ and $\mathcal S$. As $R$ is connected, $R\subseteq B(S)$. Hence $\mathcal Q$ refines the partition obtained from $\mathcal S$ by splitting $S$ into $B(S)$ and $S\setminus B(S)$, and, being a stratification with connected strata, also its coarsest such refinement, which is the next state. At the end, $\mathcal Q$ refines $\mathcal P^{c,\mathcal E}$. $\square$
+Since $c$ is a refinement method (Proposition \ref{prop:psi}), Theorem \ref{thm:construction} shows that $\mathcal P^{c,\mathcal E}$ is such a refinement. Let $\mathcal Q$ be another one. We show by induction over the passes of the algorithm that $\mathcal Q$ refines every state $\mathcal S$. Initially $\mathcal S=\mathcal P^{c}$, the coarsest stratification with connected strata refining $\mathcal P$ (Proposition \ref{prop:csr}), which $\mathcal Q$ refines. A pass that settles a stratum does not change $\mathcal S$. Suppose a pass splits $S$. By Lemma \ref{lem:falls}, $\overline B(S)=B(S)$. Let $R$ be a stratum of $\mathcal Q$ contained in $S$ that meets $B(S)$. For comparable simplices $\rho\subsetneq\rho'$ of $R$, if $\rho'$ is bad then so is $\rho$ by Lemma \ref{lem:falls}, and if $\rho$ is bad then so is $\rho'$ by Lemma \ref{lem:rises}, applied to $\mathcal Q$ and $\mathcal S$. As $R$ is connected, $R\subseteq B(S)$. Hence $\mathcal Q$ refines the partition obtained from $\mathcal S$ by splitting $S$ into $B(S)$ and $S\setminus B(S)$, and, being a stratification with connected strata, also its coarsest such refinement, which is the next state. At the end, $\mathcal Q$ refines $\mathcal P^{c,\mathcal E}$. $\square$
 
 The proof does not use that $\Psi$ is absorbing: it shows that the output of any run is refined by every connected refinement with the property, so the outputs of two runs refine each other and coincide. What it uses is that $\mathcal P^{c}$ is the coarsest member of the class of stratifications with connected strata refining $\mathcal P$, which exists because this class is closed under joins (Proposition \ref{prop:csr}); a refinement $\mathcal Q$ in the class then refines every state. Stratifications with homology-manifold strata are not closed under joins (Remark \ref{rem:hm}), so the argument does not extend to a refinement method by homology-manifold strata, although Theorem \ref{thm:construction} still applies.
 
