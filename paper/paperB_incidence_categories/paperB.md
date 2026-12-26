@@ -485,14 +485,14 @@ It has the same objects as $\operatorname{Ex}(\mathcal S)$. By the theorem that 
 
 So, in a skeleton with one base simplex $\sigma_S$ for each stratum, the incidence category has the strata as objects, the finite monodromy groups $\Gamma_S=\Gamma_{\sigma_S}$ as automorphism groups, and, up to the automorphisms of the target, the local incidences $\Lambda_{\sigma_S}(T)$ as morphisms $S\to T$, permuted by $\Gamma_S$. The holes of a stratum survive only through their effect on incidences. As for the exit-path category, the improper stratum is added as an initial object, giving $\mathcal I^+(\mathcal S)$.
 
-The quotient is as coarse as item (4) allows, and is determined by it.
+Item (4) characterizes the incidence category: it is the coarsest quotient of the exit-path category by loops.
 
-::: {.proposition name="Uniqueness of the incidence category"}
-Let $N_\sigma\trianglelefteq\pi_1(\mathcal S(\sigma),\sigma)$ be normal subgroups, compatible with conjugation by paths in strata, such that $f\sim k\circ f$, $k\in N_\tau$, is a congruence on $\operatorname{Ex}(\mathcal S)$. If automorphisms act faithfully on the morphisms to higher strata in the quotient, then $N_\sigma=K_\sigma$ for all $\sigma$.
+::: {.proposition name="The coarsest quotient by loops"}
+Let $N_\sigma\trianglelefteq\pi_1(\mathcal S(\sigma),\sigma)$ be normal subgroups, compatible with conjugation by paths in strata, such that $f\sim k\circ f$, $k\in N_\tau$, is a congruence on $\operatorname{Ex}(\mathcal S)$. Then $N_\sigma\subseteq K_\sigma$ for all $\sigma$, and equality holds for all $\sigma$ if and only if automorphisms act faithfully on the morphisms to higher strata in the quotient.
 :::
 
 **Proof.**
-By induction from the maximal strata, let $N_\tau=K_\tau$ for all $\tau$ in strata above $\mathcal S(\sigma)$. A loop $n$ at $\sigma$ acts trivially on the morphisms to higher strata in the quotient if and only if $f\circ n\in N_\tau\circ f=K_\tau\circ f$ for all $f$, that is, $n\in K_\sigma$. These loops contain $N_\sigma$, since $\sim$ is a congruence, and faithfulness says that they are contained in $N_\sigma$. $\square$
+Let $n\in N_\sigma$ and let $f:\sigma\to\tau$ lead to a higher stratum. Since $n\sim\operatorname{id}$ and $\sim$ is a congruence, $f\circ n=k\circ f$ with $k\in N_\tau$, and $N_\tau\subseteq K_\tau$ by induction from the maximal strata. So $n\in K_\sigma$. If equality holds, automorphisms act faithfully by the theorem. Conversely, let them act faithfully, and let $N_\tau=K_\tau$ for all $\tau$ in strata above $\mathcal S(\sigma)$. A loop $n\in K_\sigma$ satisfies $f\circ n\in K_\tau\circ f=N_\tau\circ f$ for all such $f$, so it acts trivially in the quotient, and $n\in N_\sigma$. $\square$
 
 ::: {.proposition name="When the incidence category is a poset"}
 The following are equivalent:
@@ -586,6 +586,21 @@ The map $e$ of the theorem is well defined, and it is surjective by straightenin
 Since $e$ is $\Gamma_{\tau_T}$-equivariant, the stabilizers of $[\sigma\cup x,u]$ and of $u\circ\langle(\sigma,\sigma\cup x)\rangle$ agree; by the lemma the first is $u\Gamma_Xu^{-1}$. $\square$
 
 So under the loop condition the number of morphisms $S\to T$ entering through $X$ is the index $[\Gamma_T:\Gamma_X]$, which can be read off in the link of any simplex of $S$. Without it, $\Gamma_X$ can be smaller at some simplices of $S$ than at others, and then the link of a simplex need not show the true number of morphisms.
+
+::: {.proposition name="The loop condition and stabilizers"}
+$\mathcal S$ satisfies the loop condition if and only if, for all $\sigma$, all $X\in\Lambda_\sigma(T)$ with $T>\mathcal S(\sigma)$ and all $x\in X$, the stabilizer of $\langle(\sigma,\sigma\cup x)\rangle$ in $\Gamma_{\sigma\cup x}$ is $\Gamma_X$.
+:::
+
+**Proof.**
+One direction is the theorem. For the other, let $\sigma\subseteq\sigma'$ in $S$, let $X'\in\Lambda_{\sigma'}(T)$ have image $X\in\Lambda_\sigma(T)$, and put $\tau=\sigma'\cup x$ with $x\in X'$. Then $\langle(\sigma,\tau)\rangle=\langle(\sigma',\tau)\rangle\circ\langle(\sigma,\sigma')\rangle$, and the last factor is invertible, so both steps into $\tau$ have the same stabilizer in $\Gamma_\tau$. By assumption it is $\Gamma_X$ and $\Gamma_{X'}$, so these are equal. $\square$
+
+Since $\Gamma_X$ is always contained in the stabilizer, the loop condition holds in particular if every $\Gamma_\tau$ acts freely on the morphisms from lower strata to $\tau$.
+
+::: {.remark name="The loop condition in other quotients"}
+The loop condition can be stated for any quotient by loops as in the proposition on the coarsest quotient, with the images of $\pi_1(X')$ and $\pi_1(X)$ in $\pi_1(T)/N_T$ in place of $\Gamma_{X'}$ and $\Gamma_X$. If it holds for one quotient, it holds for every further one, since equal images stay equal. So the incidence category, being the coarsest, is where it is easiest to satisfy: if it fails there, it fails in all these quotients, including the exit-path category itself.
+
+The loop condition and the faithfulness of automorphisms are thus different properties, although both concern the loops of $T$ that have been kept. Faithfulness looks from $T$ to higher strata and holds in the incidence category by construction. The loop condition looks at $T$ from lower strata and can fail there, as an example below shows. Conversely, for the collar in the examples at the end of this section the loop condition holds in the exit-path category, by local homotopy transport, but automorphisms do not act faithfully there: the open annulus is maximal and has nontrivial loops.
+:::
 
 ## When the loop condition holds
 
