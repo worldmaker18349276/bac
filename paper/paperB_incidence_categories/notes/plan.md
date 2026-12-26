@@ -67,13 +67,13 @@ Related question from yw: cusps such as the pinched ball or the 3D crescent shou
 
 1. Determine the stabilizer of the $\pi_1(T)$-action on $\operatorname{Ex}(\sigma,\tau)$. The action is transitive on each fibre of $\operatorname{inc}$, but not free. Expected stabilizer: the image of $\pi_1$ of the local incidence.
 2. Describe $\operatorname{Hom}_{\mathcal I}(\sigma,\tau)$ exactly, through the stabilizers of $\operatorname{Aut}(\tau)$.
-3. **Decision for yw:** the kernel of $\Phi$ (current text: canonical, finite) or the finer recursive kernel of the notes (remark "A finer quotient"). Then drop or keep the remark.
+3. **Decision for yw:** the kernel of $\Phi$ (current text: canonical, finite) or the finer recursive kernel of the notes (remark "A finer quotient"). Then drop or keep the remark. **[new]** Recommended: the recursive quotient, assuming homology transport and the loop condition. `incidence_category.md` shows that the kernel of $\Phi$ loses the correspondence between chains of morphisms and nested chains of simplices, and that the recursive quotient is a finite category, keeps that correspondence, and makes the part above $\sigma$ the incidence category of its link. Homology transport alone is not enough; both conditions are computable, and Paper A's algorithm still gives the coarsest connected refinement.
 4. Write the Möbius example with a concrete triangulation, as was done for the crescent.
 
 ### B3. Realization (Section 5)
 
 1. Complete the acyclic proof: write it on the simplices of $K=\operatorname{sd}N$, or prove that local incidences and transport are invariant under barycentric subdivision.
-2. Nontrivial automorphisms: attempt a construction by induction from the maximal objects downwards, attaching to each stratum a bundle of its normal links over a wedge of circles. Axiom 4 should be what makes the monodromy equal to $\operatorname{Aut}(x)$. Decide whether more axioms are needed; otherwise keep the conjecture.
+2. Nontrivial automorphisms: attempt a construction by induction from the maximal objects downwards, attaching to each stratum a bundle of its normal links over a wedge of circles. Axiom 4 should be what makes the monodromy equal to $\operatorname{Aut}(x)$. Decide whether more axioms are needed; otherwise keep the conjecture. **[new]** `incidence_category.md`, Theorem 13, gives a direct construction for finite categories; only the subdivision step is left.
 
 ### B4. Structure questions (Section 5)
 
