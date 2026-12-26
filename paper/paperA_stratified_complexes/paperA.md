@@ -25,7 +25,7 @@ header-includes: |
     ```
 
 abstract: |
-    We introduce local transport properties of combinatorial stratifications of simplicial complexes and prove that they are hereditary to links. We give an algorithm that refines any partition to such a stratification, prove that its output is canonical and, with connected strata, coarsest at the branch, homology and homotopy levels.
+    We introduce local transport properties of combinatorial stratifications of simplicial complexes and prove that they are hereditary to links. In the realization, every pair of strata is tame in the sense of Quinn, and at the homotopy level the evaluation of each homotopy link is a quasifibration. We give an algorithm that refines any partition to such a stratification, prove that its output is canonical and, with connected strata, coarsest at the branch, homology and homotopy levels.
 ...
 
 
@@ -39,7 +39,7 @@ Our motivation is to stratify spaces computationally with this relation between 
 
 In this paper we focus on how strata meet: on conditions that compare a stratum with each stratum above it through the links of simplices, with no condition on the strata themselves, on how such conditions behave under passing to links, and on computing refinements of a partition that satisfy them. On a simplicial complex the cone is already there: the open star of a simplex is the product of its interior with the open cone on its link. So we do not assume a conical structure. We assume only the frontier condition and a local transport property on the restriction maps between fibres, and the stratified structure of links, at every depth, is to be derived from these rather than required.
 
-The paper is organized as follows. Section 2 defines combinatorial stratifications and their labellings, the coarsest stratified refinement of a partition, paths and path homotopy, and the relation to the geometric realization. Section 3 studies links, labelled links, fibres and branches, transport classes and the local transport properties, interprets them in the realization, and compares them with topological stratifications. Section 4 gives the algorithm, the complexity of its homology test, and its canonicity, and compares the result with intrinsic stratifications. Section 5 collects open questions.
+The paper is organized as follows. Section 2 defines combinatorial stratifications and their labellings, the coarsest stratified refinement of a partition, paths and path homotopy, and the relation to the geometric realization. Section 3 studies links, labelled links, fibres and branches, transport classes and the local transport properties, interprets them in the realization, and compares them with topological stratifications. Section 4 gives the algorithm, the complexity of its homology test, and its canonicity, and compares the result with intrinsic stratifications. Section 5 summarizes the results.
 
 # Combinatorial Stratification
 
@@ -479,7 +479,7 @@ $$
 \qquad
 \mathcal S_v(\text{every other proper simplex})=R,
 $$
-that is, $va,vb,vab\in T$ and $vc,vd,vac,vbc,vad,vabc\in R$, with $\mathcal S(v)<T<R$. This labelling is monotone. Away from the star of $v$, choose the remaining simplices so that $T$ and $R$ are connected and every simplex of $T$ lies in the closure of $R$; in the star of $v$ this already holds, since $va\subseteq vad$ and $vb,vab\subseteq vabc$. Then $\mathcal S$ can satisfy the frontier condition in $K$. (Near $v$, both $T$ and $R$ have maximal simplices of different dimensions.)
+that is, $va,vb,vab\in T$ and $vc,vd,vac,vbc,vad,vabc\in R$, with $\mathcal S(v)<T<R$. This labelling is monotone. For instance, let $K$ be the cone $v*\operatorname{lk}_K(v)$ together with the edge $cd$, and let the strata be $\{v\}$, $T=\{a,b,ab,va,vb,vab\}$ and $R$, the rest. Both $T$ and $R$ are connected, the latter through $cd$, which is not in the star of $v$, and every simplex of $T$ lies in the closure of $R$, since $a\subseteq ac$, $b\subseteq bc$, $ab\subseteq abc$, $va\subseteq vad$ and $vb,vab\subseteq vabc$. So $\mathcal S$ satisfies the frontier condition in $K$. (Near $v$, both $T$ and $R$ have maximal simplices of different dimensions.)
 
 In the link, the fibre over $R$ has two components, $Y_1=\{d,ad\}$ and $Y_2=\{c,ac,bc,abc\}$, and the fibre over $T$ is the single component $X=\{a,b,ab\}$. Now $X\cap\overline{Y_1}=\{a\}\neq\varnothing$, but $b\notin\overline{Y_1}$. So the link partition violates the frontier condition. The coarsest connected refinement $\mathcal S_v^{c}$ (Proposition \ref{prop:csr}) splits $X$ into $\{a\}$ and $\{b,ab\}$, according to whether a simplex lies below $Y_1$; the four pieces $\{a\},\{b,ab\},Y_1,Y_2$ form a stratification of the link, with $\{a\}<\{b,ab\}$ although both carry the label $T$.
 
@@ -495,7 +495,7 @@ By Proposition \ref{prop:csr}, $\mathcal S$ is link-regular at $\sigma$ if and o
 
 ## Local transport
 
-Fibres can be compared along a stratum. Moving from a simplex to a smaller one in the same stratum carries every simplex of a fibre at the larger simplex to a simplex of the corresponding fibre at the smaller one. Comparing only the components of the fibres is too weak: a fibre can stay connected while its shape changes, as in the pinched example below. We therefore transport whole fibres, and we allow any class of comparison maps that is surjective on components and can be checked component by component. Such a class propagates automatically from a complex to all of its links.
+Fibres can be compared along a stratum. Moving from a simplex to a smaller one in the same stratum carries every simplex of a fibre at the larger simplex to a simplex of the corresponding fibre at the smaller one. Comparing only the components of the fibres is too weak: a fibre can stay connected while its shape changes, as in the pinched example below (Example \ref{ex:tunnel}). We therefore transport whole fibres, and we allow any class of comparison maps that is surjective on components and can be checked component by component. Such a class propagates automatically from a complex to all of its links.
 
 We regard the fibre $F_\sigma(T)$ as a poset under inclusion, with the homology and homotopy type of its order complex. By definition, the branches are the connected components of the fibre, each a subposet with its own shape:
 $$
@@ -626,11 +626,11 @@ The condition concerns only strata strictly above $S$. For $T=S$ nothing is requ
 Let $D$ be a triangulated disk and let $S=\{u,v,e\}$, with $e=uv$ an interior edge of $D$, be a stratum; all other simplices form a stratum $D'>S$. The fibre $F_e(D')$ consists of the two vertices opposite $e$, while $F_u(D')$ is a single arc of the circle $\operatorname{lk}_K(u)$. Already on components, $\pi_0r_{eu}$ is surjective but not injective, so $S$ has the local frontier property but fails the local branch transport property. Geometrically, the disk is separated by the segment along $e$ but not at its endpoints; $u$ and $v$ must be strata of their own.
 :::
 
-::: {#ex:tunnel .example name="A ball, and a ball with a pinched tunnel"}
+::: {#ex:tunnel .example name="A ball, and a ball with a pinched cavity"}
 <!-- uses: def:levels -->
 Let $K$ triangulate a closed $3$-ball, with $S$ the boundary sphere and $B>S$ the interior. For a triangle $t$ of $S$, the fibre $F_t(B)$ is a single vertex. For a vertex $v$ of $S$, the link of $v$ is a disk whose boundary circle lies in $S$, and $F_v(B)$ is the open disk, which is contractible. Every transport map is an equivalence.
 
-Now remove from the ball an open tunnel whose closure meets the boundary sphere in a single vertex $p$, and let $S$ consist of the outer sphere together with the wall of the tunnel. Near $p$, the interior of the solid meets a small sphere around $p$ in an annulus, so $F_p(B)\simeq S^1\times D^1\simeq S^1$. For a triangle $t\ni p$ of the outer sphere, $F_t(B)$ is still a single vertex. Both fibres are connected, so the branches match and the local branch transport property holds, but $r_{tp}$ is not an isomorphism on $H_1$. Hence $S$ fails the local homology transport property.
+Now remove from the ball an open cavity, an open $3$-ball whose closure meets the boundary sphere in a single vertex $p$, and let $S$ consist of the outer sphere together with the wall of the cavity. Near $p$, the interior of the solid meets a small sphere around $p$ in an annulus, so $F_p(B)\simeq S^1\times D^1\simeq S^1$. For a triangle $t\ni p$ of the outer sphere, $F_t(B)$ is still a single vertex. Both fibres are connected, so the branches match and the local branch transport property holds, but $r_{tp}$ is not an isomorphism on $H_1$. Hence $S$ fails the local homology transport property.
 :::
 
 ::: {#rem:monodromy .remark name="Transport along a stratum and monodromy"}
@@ -914,7 +914,7 @@ Let $S<T$ be strata.
 
 Since $\operatorname{ev}\circ\Psi=\pi$, $\Psi$ maps the pair $(E,\pi^{-1}(b))$ to $(H,\operatorname{ev}^{-1}(b))$, and by the two facts above and the five lemma it induces isomorphisms of relative homotopy groups. As $\pi$ is a quasifibration by (3), $\pi_*(H,\operatorname{ev}^{-1}(b))\cong\pi_*(E,\pi^{-1}(b))\cong\pi_*(|S|^\circ,b)$, compatibly with $\operatorname{ev}$, so $\operatorname{ev}$ is a quasifibration. $\square$
 
-So, for each pair of strata, Quinn's tameness always holds, and the weak homotopy transport property gives the quasifibration form of his fibration condition: the evaluation of the homotopy link is a quasifibration. Quinn asks for a Hurewicz fibration; the two agree up to weak equivalence, and whether the evaluation is a Hurewicz fibration we leave open. By Proposition \ref{prop:reduction}, the local homotopy transport property is no stronger than the weak one, in accordance with the fact that Quinn's conditions concern pairs of strata; the stratified homotopy links of Hughes [@hughes1999] likewise split stratum by stratum.
+So, for each pair of strata, Quinn's tameness always holds, and the weak homotopy transport property gives the quasifibration form of his fibration condition: the evaluation of the homotopy link is a quasifibration. Quinn asks for a Hurewicz fibration; the two agree up to weak equivalence. By Proposition \ref{prop:reduction}, the local homotopy transport property is no stronger than the weak one, in accordance with the fact that Quinn's conditions concern pairs of strata; the stratified homotopy links of Hughes [@hughes1999] likewise split stratum by stratum.
 
 For homology, let $\mathcal U$ be a set of strata above $S$, and $X_{S\mathcal U}=|S|^\circ\cup|\mathcal U|^\circ$. For proper $\sigma\in S$, the **local homology of $X_{S\mathcal U}$ normal to $S$ at $\sigma$** is
 $$
@@ -1027,11 +1027,11 @@ For every finite $K$, partition $\mathcal P$, transport class $\mathcal E$ and r
 
 For $\mathcal P^\Psi=\mathcal P^\natural$, connected strata can also be obtained afterwards: by the local frontier property, the components of the strata of the output again form a stratification with the local $\mathcal E$-transport property.
 
-The splitting rule separates the closed bad set of $S$ from the rest. This is a choice: a bad simplex $\sigma$ must be separated from every $\sigma'$ for which $r_{\sigma'\sigma}$ fails, as long as the strata above $S$ are kept, but not necessarily from the other simplices of $S$. Taking the faces of bad simplices along keeps the split compatible with the frontier condition, so $\Psi$ has nothing to repair in $S$ itself. The output does not depend on the order of processing, and the splits of bad pairs are forced; see the subsection on canonicity.
+The splitting rule separates the closed bad set of $S$ from the rest. This is a choice: a bad simplex $\sigma$ must be separated from every $\sigma'$ for which $r_{\sigma'\sigma}$ fails, as long as the strata above $S$ are kept, but not necessarily from the other simplices of $S$. Taking the faces of bad simplices along keeps the split compatible with the frontier condition, so $\Psi$ has nothing to repair in $S$ itself. The output does not depend on the order of processing, and the splits of bad pairs are forced; see Section \ref{canonicity}.
 
 ::: {#rem:hm .remark name="Homology-manifold strata"}
 <!-- uses: def:refinement-methods -->
-Conditions on the strata themselves, such as being homology manifolds, are not given by a coarsest refinement: a join can merge strata of different dimensions, or glue homology manifolds along a lower-dimensional piece, so a coarsest refinement with homology-manifold strata need not exist. A top-down refinement by the local homology of the strata, in the manner of the intrinsic stratifications discussed below, can still serve as a refinement method if it is refining, stable and local below; the algorithm then produces strata of this kind with the local $\mathcal E$-transport property. Whether such a method is absorbing, so that the output is canonical, is a separate question.
+Conditions on the strata themselves, such as being homology manifolds, are not given by a coarsest refinement: a join can merge strata of different dimensions, or glue homology manifolds along a lower-dimensional piece, so a coarsest refinement with homology-manifold strata need not exist. A top-down refinement by the local homology of the strata, in the manner of the intrinsic stratifications of Section \ref{comparison-with-intrinsic-stratifications}, can still serve as a refinement method if it is refining, stable and local below; the algorithm then produces strata of this kind with the local $\mathcal E$-transport property.
 :::
 
 ::: {#ex:segment-cont .example name="A segment ending inside a disk, continued"}
@@ -1039,9 +1039,9 @@ Conditions on the strata themselves, such as being homology manifolds, are not g
 In Example \ref{ex:segment}, let $\mathcal P$ consist of $S=\{u,v,e\}$ and the rest $D'$ of the disk. $D'$ is maximal and settled at once. In $S$, the steps $u\subsetneq e$ and $v\subsetneq e$ fail the local branch transport property, so $\overline B(S)=B(S)=\{u,v\}$. Splitting gives the strata $\{u,v\}<\{e\}<D'$, which form a stratification; both new strata are settled, since neither contains two comparable simplices. Taking components gives the expected stratification $\{u\},\{v\},\{e\},D'$. For the local frontier property nothing is split: $\pi_0r_{eu}$ is surjective, and the segment remains a single stratum.
 :::
 
-::: {#ex:tunnel-cont .example name="The pinched tunnel, continued"}
+::: {#ex:tunnel-cont .example name="The pinched cavity, continued"}
 <!-- uses: thm:construction -->
-For the ball with a pinched tunnel of Example \ref{ex:tunnel} and $\mathcal P=\{S,B\}$, the interior $B$ is settled at once. At the local branch transport level, $B(S)=\varnothing$. At the local homology transport level, the bad simplices are the simplices $\sigma\in S$ for which some step $\sigma\subsetneq\sigma'$ in $S$ changes $H_1$ of the fibre in $B$. This happens exactly at $\sigma=p$, so $\overline B(S)=B(S)=\{p\}$, and the output is $\{p\}<S\setminus\{p\}<B$. The stratum $S\setminus\{p\}$ has two components, the outer sphere and the wall of the tunnel with $p$ removed, and taking components gives the stratification $\{p\}$, punctured outer sphere, punctured tunnel wall, $B$.
+For the ball with a pinched cavity of Example \ref{ex:tunnel} and $\mathcal P=\{S,B\}$, the interior $B$ is settled at once. At the local branch transport level, $B(S)=\varnothing$. At the local homology transport level, the bad simplices are the simplices $\sigma\in S$ for which some step $\sigma\subsetneq\sigma'$ in $S$ changes $H_1$ of the fibre in $B$. This happens exactly at $\sigma=p$, so $\overline B(S)=B(S)=\{p\}$, and the output is $\{p\}<S\setminus\{p\}<B$. The stratum $S\setminus\{p\}$ has two components, the outer sphere and the wall of the cavity with $p$ removed, and taking components gives the stratification $\{p\}$, punctured outer sphere, punctured cavity wall, $B$.
 :::
 
 ## Complexity of the homology test {#complexity}
@@ -1192,7 +1192,7 @@ At the frontier level the theorem fails, by Example \ref{ex:fin}: the closed bad
 
 The construction is relative: it refines a given partition and never detects anything inside a single stratum. For the trivial partition $\mathcal P=\{K\setminus\{\varnothing\}\}$ there is no stratum above the only stratum, so $\mathcal P^{\Psi,\mathcal E}=\mathcal P$ for every $\mathcal E$, however singular $|K|$ is. The intrinsic stratifications recalled in the introduction start instead from the space alone and separate points by the local homology $H_*(X,X-x)$ of the whole link. The two approaches combine: to detect the singularities of the space itself, start from a partition that records them, for instance by the local homology of the links of simplices, and then apply the $\mathcal E$-refinement to make the strata fit together.
 
-For the ball with a pinched tunnel the two agree at the homology level. The link of $p$ in the solid is an annulus, so $H_*(X,X-p)\cong\tilde H_{*-1}(\text{annulus})$ is $\mathbb Z$ in degree $2$, while the other boundary points have contractible links and vanishing local homology; the canonical stratification separates $p$, as does $\mathcal P^{\Psi,\mathcal E}$ for the local homology transport property, starting from $\mathcal P=\{S,B\}$. At the branch level $p$ is not separated: the local branches do not see the hole, while the local homology of the whole link does.
+For the ball with a pinched cavity the two agree at the homology level. The link of $p$ in the solid is an annulus, so $H_*(X,X-p)\cong\tilde H_{*-1}(\text{annulus})$ is $\mathbb Z$ in degree $2$, while the other boundary points have contractible links and vanishing local homology; the canonical stratification separates $p$, as does $\mathcal P^{\Psi,\mathcal E}$ for the local homology transport property, starting from $\mathcal P=\{S,B\}$. At the branch level $p$ is not separated: the local branches do not see the hole, while the local homology of the whole link does.
 
 # Conclusions
 

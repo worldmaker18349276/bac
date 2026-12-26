@@ -51,7 +51,7 @@ digraph G {
   n3_18 [label="Def 3.18 The four levels", shape=box, pos="-246.1,-1356.8!"];
   n3_19 [label="Rem 3.19 A combinatorial\ntest", shape=note, pos="-93.1,-1356.8!"];
   n3_20 [label="Ex 3.20 A segment ending\ninside a disk", shape=note, pos="-152.1,-1435.2!"];
-  n3_21 [label="Ex 3.21 A ball, and a ball\nwith a pinched tunnel", shape=note, pos="2.9,-1435.2!"];
+  n3_21 [label="Ex 3.21 A ball, and a ball\nwith a pinched cavity", shape=note, pos="2.9,-1435.2!"];
   n3_22 [label="Rem 3.22 Transport along a\nstratum and monodromy", shape=note, pos="-343.1,-1435.2!"];
   n3_23 [label="Thm 3.23 The local\nfrontier property implies\nlink-regularity", shape=doubleoctagon, penwidth=2, pos="-630.1,-1435.2!"];
   n3_24 [label="Thm 3.24 Transport is\nhereditary", shape=doubleoctagon, penwidth=2, pos="-429.1,-1522.5!"];
@@ -69,7 +69,7 @@ digraph G {
   n4_4 [label="Thm 4.4 Construction", shape=doubleoctagon, penwidth=2, pos="-139.5,-1758.5!"];
   n4_5 [label="Rem 4.5 Homology-manifold\nstrata", shape=note, pos="34.5,-1758.5!"];
   n4_6 [label="Ex 4.6 A segment ending\ninside a disk, continued", shape=note, pos="-217.5,-1823.5!"];
-  n4_7 [label="Ex 4.7 The pinched tunnel,\ncontinued", shape=note, pos="-61.5,-1823.5!"];
+  n4_7 [label="Ex 4.7 The pinched cavity,\ncontinued", shape=note, pos="-61.5,-1823.5!"];
   n4_8 [label="Lem 4.8 Splitting by label\nsets", shape=ellipse, style="filled,dashed", pos="378.7,-49.2!"];
   n4_9 [label="Thm 4.9 The output is\ncanonical", shape=doubleoctagon, penwidth=2, pos="-280.7,-1972.4!"];
   n4_10 [label="Prop 4.10 Bad pairs must\nbe separated", shape=ellipse, pos="-70.7,-1972.4!"];
